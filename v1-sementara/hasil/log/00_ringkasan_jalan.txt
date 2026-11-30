@@ -1,0 +1,11 @@
+Ringkasan jalan: 2026-11-30 21:07:18 WIB
+
+01_kinerja.py                berhasil   log 01_kinerja.txt sha256 d30d43ce5fe5e28242699fad358bbde800a4444232b24a281bf86158a4118b89
+02_perilaku_tools.py         berhasil   log 02_perilaku_tools.txt sha256 11c4e5f12793b05b2eeccb3b897639aed2561405b2a7a0d371e5e872f648cfdc
+03_konsistensi.py            berhasil   log 03_konsistensi.txt sha256 e83c4081b42bfed00c6d5bcbf8542b49c5ccfaf86fcc2bd253a48861b1482e39
+04_ketahanan.py              berhasil   log 04_ketahanan.txt sha256 88eea480500773583beda5ab79b43991d09b4663643d50d585738102232db330
+05_klaim_numerik.py          berhasil   log 05_klaim_numerik.txt sha256 f65076f9689e9e18e64ff2c6962a3d51688fb37e9ff52e74c95d2594652c10db
+06_token.py                  berhasil   log 06_token.txt sha256 d506add345e181de7291b7ffd10e0dc3bf51727ef9685202b6166a30c166ad7e
+07_paper_trading.py          berhasil   log 07_paper_trading.txt sha256 d929784e59638fa9dc5a7897c71554603d9638dc68ce353a28925cfd57cc672f
+08_tabel_kasus.py            berhasil   log 08_tabel_kasus.txt sha256 12b9517cd49102f52e1290ee107d8349646da19026931873e874666ad02c9bcf
+09_grafik.py                 berhasil   log 09_grafik.txt sha256 60238ea12ff28cb45ebe26957f0f948f88463ecf593cdfc5cd088b230dcf6e8d

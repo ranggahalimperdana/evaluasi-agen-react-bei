@@ -1,0 +1,23 @@
+==============================================================================
+06 - JUMLAH TOKEN PER MODEL DAN KONDISI
+==============================================================================
+Dijalankan          : 2026-11-30 21:07:19 WIB (Python 3.13.18)
+Commit repo utama   : c12192430a39400e07ce8e53548de480ea0f7f37
+Sidik data masukan  : 9e3a3083613cada20e5893e7cadeb43e0d8fae400f6a927dc8199b552878cdad (722 berkas, hanya dibaca)
+Sidik rumus inti.py          : 8714125b436e1d2903344a94728a45cba9f2621621ee03251de0788291961032
+Sidik rumus pembanding.py    : 695e6e469d4c06642e4ad5273f860285931ddf637bc11c2ae880239e160c3311
+Sidik rumus klaim_numerik.py : 87e74b1885d74e04b77f1a76f4253a50270756006beab7ea37bd5ff387e6422f
+Batas data / label  : run s.d. 2026-11-27; label T+5 s.d. 2026-11-20; harga dari snapshot 2026-11-27
+------------------------------------------------------------------------------
+  Claude A: rata-rata per kasus masukan 5,524 | keluaran 1,140 (penalaran 368) | total 6,664 | pernah mencapai batas langkah: 0
+  Claude B: rata-rata per kasus masukan 2,954 | keluaran 877 (penalaran 345) | total 3,831 | pernah mencapai batas langkah: 0
+  Claude C: rata-rata per kasus masukan 1,799 | keluaran 779 (penalaran 230) | total 2,578 | pernah mencapai batas langkah: 0
+  DeepSeek A: rata-rata per kasus masukan 10,838 | keluaran 3,924 (penalaran 3,270) | total 14,762 | pernah mencapai batas langkah: 4
+  DeepSeek B: rata-rata per kasus masukan 4,393 | keluaran 3,371 (penalaran 2,870) | total 7,764 | pernah mencapai batas langkah: 6
+  DeepSeek C: rata-rata per kasus masukan 1,219 | keluaran 1,854 (penalaran 1,570) | total 3,073 | pernah mencapai batas langkah: 0
+
+Cek: token_total berbeda dari jumlah token semua percobaan pada 0 run
+Rasio DeepSeek A / Claude A: 2.22x
+Rasio Claude A / Claude C: 2.58x
+Rasio DeepSeek A / DeepSeek C: 4.80x
+Berkas: hasil/data/token_per_run.csv, hasil/data/ringkasan_token.csv

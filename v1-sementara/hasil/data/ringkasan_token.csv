@@ -1,0 +1,7 @@
+model,kondisi,kasus,masukan_rata2,keluaran_rata2,penalaran_rata2,total_rata2,pernah_batas_langkah
+claude,agen_berita,96,5524,1140,368,6664,0
+claude,agen_tanpa_berita,96,2954,877,345,3831,0
+claude,alur_tetap,96,1799,779,230,2578,0
+deepseek,agen_berita,96,10838,3924,3270,14762,4
+deepseek,agen_tanpa_berita,96,4393,3371,2870,7764,6
+deepseek,alur_tetap,96,1219,1854,1570,3073,0

@@ -1,0 +1,5 @@
+model,kondisi,run,panggilan_rata2,get_stock_data_rata2,search_news_rata2,ronde_rata2,kueri_unik,kata_per_kueri,batas_langkah_tercapai,run_diulang
+claude,agen_berita,96,2.125,1,1.125,1.083,16,1.56,0,7
+deepseek,agen_berita,96,3.469,1.073,2.396,2.26,127,3.61,0,11
+claude,agen_tanpa_berita,96,1,1,0,1,0,,0,0
+deepseek,agen_tanpa_berita,96,1.906,1.906,0,1.906,0,,3,15

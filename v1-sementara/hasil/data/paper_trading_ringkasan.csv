@@ -1,0 +1,8 @@
+strategi,nilai_akhir,return_persen,transaksi_beli_jual,waktu_pegang_persen,biaya,return_BBCA_persen,return_BBRI_persen,return_BMRI_persen,return_BBNI_persen
+Claude (agen + berita),1077811,7.78,10,71.9,5155,13.9,11.87,1.44,3.92
+DeepSeek (agen + berita),1105943,10.59,12,56.2,6340,21.98,2.23,9.62,8.55
+Claude (alur tetap),1072166,7.22,8,65.6,4185,12.23,7.96,2.93,5.75
+DeepSeek (alur tetap),1080327,8.03,16,74.0,8210,14.65,7.96,5.49,4.03
+Momentum 5 hari,1068183,6.82,16,70.8,8034,17.97,5.64,1.42,2.25
+RSI,1031009,3.1,2,15.6,1079,12.4,0.0,0.0,0.0
+Beli & tahan (selalu BUY),1090110,9.01,8,100.0,4230,20.97,7.96,3.19,3.92

@@ -1,0 +1,50 @@
+==============================================================================
+02 - PERILAKU TOOLS (RQ3) DAN KESAMAAN KEPUTUSAN AGEN vs ALUR TETAP
+==============================================================================
+Dijalankan          : 2026-11-30 21:07:18 WIB (Python 3.13.18)
+Commit repo utama   : c12192430a39400e07ce8e53548de480ea0f7f37
+Sidik data masukan  : 9e3a3083613cada20e5893e7cadeb43e0d8fae400f6a927dc8199b552878cdad (722 berkas, hanya dibaca)
+Sidik rumus inti.py          : 8714125b436e1d2903344a94728a45cba9f2621621ee03251de0788291961032
+Sidik rumus pembanding.py    : 695e6e469d4c06642e4ad5273f860285931ddf637bc11c2ae880239e160c3311
+Sidik rumus klaim_numerik.py : 87e74b1885d74e04b77f1a76f4253a50270756006beab7ea37bd5ff387e6422f
+Batas data / label  : run s.d. 2026-11-27; label T+5 s.d. 2026-11-20; harga dari snapshot 2026-11-27
+------------------------------------------------------------------------------
+Data: 24 hari bursa (2026-10-26 s.d. 2026-11-27), 96 run per model per kondisi
+
+[Claude A] 96 run
+   panggilan alat per run : rata-rata 2.12 (median 2.0, min 2, maks 4)
+   get_stock_data per run : 1.00 | search_news per run: 1.12 (run yang mencari berita: 96/96)
+   ronde per run          : rata-rata 1.08; sebaran {1: 89, 2: 6, 3: 1}
+   pola teratas           : [('G+N', 89), ('G+N→N+N', 4), ('G+N→N', 2), ('G+N→N→N', 1)]
+   batas langkah tercapai : 0 run (percobaan tersimpan) | run yang diulang: 7
+   kueri search_news      : 108 panggilan, 16 kueri unik, rata-rata 1.6 kata
+   kueri teratas          : [('BBCA', 24), ('BBRI', 24), ('BBNI', 24), ('BMRI Bank Mandiri', 17), ('BMRI', 7), ('BNI saham', 2)]
+
+[DeepSeek A] 96 run
+   panggilan alat per run : rata-rata 3.47 (median 3.0, min 2, maks 8)
+   get_stock_data per run : 1.07 | search_news per run: 2.40 (run yang mencari berita: 96/96)
+   ronde per run          : rata-rata 2.26; sebaran {1: 24, 2: 44, 3: 16, 4: 8, 5: 1, 6: 1, 7: 2}
+   pola teratas           : [('G+N→N', 33), ('G+N', 24), ('G+N→N→N', 10), ('G+N→N→N→N', 5)]
+   batas langkah tercapai : 0 run (percobaan tersimpan) | run yang diulang: 11
+   kueri search_news      : 230 panggilan, 127 kueri unik, rata-rata 3.6 kata
+   kueri teratas          : [('BBNI', 22), ('BBCA Bank Central Asia', 21), ('BMRI Bank Mandiri', 21), ('BBRI', 19), ('BBRI Bank Rakyat Indonesia', 5), ('BBRI kinerja laba kredit', 4)]
+
+[Claude B] 96 run
+   panggilan alat per run : rata-rata 1.00 (median 1.0, min 1, maks 1)
+   get_stock_data per run : 1.00 | search_news per run: 0.00 (run yang mencari berita: 0/96)
+   ronde per run          : rata-rata 1.00; sebaran {1: 96}
+   pola teratas           : [('G', 96)]
+   batas langkah tercapai : 0 run (percobaan tersimpan) | run yang diulang: 0
+
+[DeepSeek B] 96 run
+   panggilan alat per run : rata-rata 1.91 (median 2.0, min 1, maks 8)
+   get_stock_data per run : 1.91 | search_news per run: 0.00 (run yang mencari berita: 0/96)
+   ronde per run          : rata-rata 1.91; sebaran {1: 41, 2: 44, 3: 4, 4: 2, 5: 2, 8: 3}
+   pola teratas           : [('G→G', 44), ('G', 41), ('G→G→G', 4), ('G→G→G→G→G→G→G→G', 3)]
+   batas langkah tercapai : 3 run (percobaan tersimpan) | run yang diulang: 15
+
+Kesamaan keputusan agen dengan berita (A) dan alur tetap (C), semua hari:
+   Claude   : 75/96 = 78,1%
+   DeepSeek : 59/96 = 61,5%
+
+Berkas: hasil/data/perilaku_tools_per_run.csv, ringkasan_perilaku_tools.csv, kesamaan_agen_vs_alur_tetap.csv

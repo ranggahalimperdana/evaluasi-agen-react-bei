@@ -1,0 +1,48 @@
+==============================================================================
+07 - SIMULASI PAPER TRADING Rp1.000.000 (di luar rancangan penelitian)
+==============================================================================
+Dijalankan          : 2026-11-30 21:07:19 WIB (Python 3.13.18)
+Commit repo utama   : c12192430a39400e07ce8e53548de480ea0f7f37
+Sidik data masukan  : 9e3a3083613cada20e5893e7cadeb43e0d8fae400f6a927dc8199b552878cdad (722 berkas, hanya dibaca)
+Sidik rumus inti.py          : 8714125b436e1d2903344a94728a45cba9f2621621ee03251de0788291961032
+Sidik rumus pembanding.py    : 695e6e469d4c06642e4ad5273f860285931ddf637bc11c2ae880239e160c3311
+Sidik rumus klaim_numerik.py : 87e74b1885d74e04b77f1a76f4253a50270756006beab7ea37bd5ff387e6422f
+Batas data / label  : run s.d. 2026-11-27; label T+5 s.d. 2026-11-20; harga dari snapshot 2026-11-27
+------------------------------------------------------------------------------
+Sinyal 2026-10-26 s.d. 2026-11-26 (23 hari); transaksi 2026-10-27 s.d. 2026-11-27 (24 hari bursa)
+
+Strategi                       Nilai akhir   Return  Transaksi  Waktu pegang    Biaya | Return per bank (BBCA / BBRI / BMRI / BBNI)
+Claude (agen + berita)           1,077,811    7.78%         10           72%    5,155 | +13.9% / +11.9% / +1.4% / +3.9%
+DeepSeek (agen + berita)         1,105,943   10.59%         12           56%    6,340 | +22.0% / +2.2% / +9.6% / +8.5%
+Claude (alur tetap)              1,072,166    7.22%          8           66%    4,185 | +12.2% / +8.0% / +2.9% / +5.8%
+DeepSeek (alur tetap)            1,080,327    8.03%         16           74%    8,210 | +14.7% / +8.0% / +5.5% / +4.0%
+Momentum 5 hari                  1,068,183    6.82%         16           71%    8,034 | +18.0% / +5.6% / +1.4% / +2.2%
+RSI                              1,031,009    3.10%          2           16%    1,079 | +12.4% / +0.0% / +0.0% / +0.0%
+Beli & tahan (selalu BUY)        1,090,110    9.01%          8          100%    4,230 | +21.0% / +8.0% / +3.2% / +3.9%
+(Transaksi dihitung sebagai jumlah beli + jual; nilai akhir sudah dicek dua cara dan sama.)
+
+Varian: HOLD = jual dan keluar
+  Claude (agen + berita)           1,033,842    3.38%
+  DeepSeek (agen + berita)         1,054,058    5.41%
+  Momentum 5 hari                  1,027,385    2.74%
+  Beli & tahan (selalu BUY)        1,090,110    9.01%
+
+Titik terendah (nilai harian) dan transaksi rugi:
+  Claude (agen + berita)       terendah Rp966,865 (-3.31%) pada 2026-11-04; di bawah modal 2026-10-27 s.d. 2026-11-10 (11 hari); transaksi rugi 1 dari 5
+      rugi: BMRI beli 2026-10-27 @ 3880 -> jual 2026-11-02 @ 3720 = -4.51%
+  DeepSeek (agen + berita)     terendah Rp996,985 (-0.30%) pada 2026-10-27; di bawah modal 2026-10-27 s.d. 2026-11-03 (5 hari); transaksi rugi 1 dari 6
+      rugi: BBCA beli 2026-10-27 @ 4940 -> jual 2026-10-30 @ 4900 = -1.21%
+  Beli & tahan (selalu BUY)    terendah Rp936,231 (-6.38%) pada 2026-11-03; di bawah modal 2026-10-27 s.d. 2026-11-10 (10 hari); transaksi rugi 0 dari 4
+
+Contoh hitungan manual: DeepSeek (agen + berita), BBCA, modal Rp250.000
+  beli 2026-10-27 @ 4940 -> jual 2026-10-30 @ 4900: (4900 x 0,9975) / (4940 x 1,0015) = 0.9879
+  beli 2026-11-04 @ 4840 -> jual 2026-11-27 (tutup) @ 6000: (6000 x 0,9975) / (4840 x 1,0015) = 1.2347
+  Rp250.000 x 1.2198 = Rp304,957 (+22.0%)
+
+Pergerakan harga tutup (% dari 26 Okt): terendah dan akhir
+  BBCA: terendah -2.02% pada 2026-11-03; 27 Nov +21.46%
+  BBRI: terendah -8.59% pada 2026-11-03; 27 Nov +6.53%
+  BMRI: terendah -8.18% pada 2026-11-03; 27 Nov +2.81%
+  BBNI: terendah -8.65% pada 2026-11-04; 27 Nov +4.03%
+
+Berkas: hasil/data/paper_trading_*.csv, hasil/data/pergerakan_harga_bank.csv

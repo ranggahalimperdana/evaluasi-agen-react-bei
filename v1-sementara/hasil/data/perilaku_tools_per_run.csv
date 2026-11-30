@@ -1,0 +1,385 @@
+tanggal,bank,model,kondisi,status,jumlah_percobaan,panggilan_alat,get_stock_data,search_news,ronde,pola,kueri_search_news,batas_langkah_tercapai
+2026-10-26,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-10-26,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-10-26,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI,False
+2026-10-26,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-10-27,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-10-27,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-10-27,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-10-27,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-10-28,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-10-28,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-10-28,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-10-28,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-10-29,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-10-29,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-10-29,BMRI,claude,agen_berita,valid,2,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-10-29,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-10-30,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-10-30,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-10-30,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI,False
+2026-10-30,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-02,BBCA,claude,agen_berita,valid,2,2,1,1,1,G+N,BBCA,False
+2026-11-02,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-02,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-11-02,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-03,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-03,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-03,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-11-03,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-04,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-04,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-04,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-11-04,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-05,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-05,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-05,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-11-05,BBNI,claude,agen_berita,tidak_valid,2,2,1,1,1,G+N,BBNI,False
+2026-11-09,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-09,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-09,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI,False
+2026-11-09,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-10,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-10,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-10,BMRI,claude,agen_berita,valid,2,2,1,1,1,G+N,BMRI,False
+2026-11-10,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-11,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-11,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-11,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI,False
+2026-11-11,BBNI,claude,agen_berita,valid,1,4,1,3,2,G+N→N+N,BBNI | BNI saham prospek | bank saham IHSG November,False
+2026-11-12,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-12,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-12,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-11-12,BBNI,claude,agen_berita,valid,1,4,1,3,2,G+N→N+N,BBNI | BBNI saham November | BBNI rights issue dividen,False
+2026-11-13,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-13,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-13,BMRI,claude,agen_berita,valid,2,2,1,1,1,G+N,BMRI,False
+2026-11-13,BBNI,claude,agen_berita,valid,1,4,1,3,2,G+N→N+N,BBNI | BBNI saham | Bank Negara Indonesia,False
+2026-11-16,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-16,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-16,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-11-16,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-17,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-17,BBRI,claude,agen_berita,valid,2,2,1,1,1,G+N,BBRI,False
+2026-11-17,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-11-17,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-18,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-18,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-18,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-11-18,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-19,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-19,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-19,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI,False
+2026-11-19,BBNI,claude,agen_berita,valid,1,3,1,2,2,G+N→N,BBNI | BNI saham,False
+2026-11-20,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-20,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-20,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-11-20,BBNI,claude,agen_berita,valid,1,4,1,3,3,G+N→N→N,BBNI | BNI saham | bank BUMN kredit 2026,False
+2026-11-23,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-23,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-23,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-11-23,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-24,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-24,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-24,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-11-24,BBNI,claude,agen_berita,valid,1,3,1,2,2,G+N→N,BBNI | BNI saham rating prospek,False
+2026-11-25,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-25,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-25,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-11-25,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-26,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-26,BBRI,claude,agen_berita,valid,2,2,1,1,1,G+N,BBRI,False
+2026-11-26,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-11-26,BBNI,claude,agen_berita,valid,1,4,1,3,2,G+N→N+N,BBNI | BBNI laba kuartal | BBNI saham analis target,False
+2026-11-27,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
+2026-11-27,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-27,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-11-27,BBNI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-10-26,BBCA,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBCA Bank Central Asia,False
+2026-10-26,BBRI,deepseek,agen_berita,valid,1,6,3,3,4,G+N→N+N→G→G,BBRI | Bank Rakyat Indonesia laba kredit | BBRI rekomendasi saham,False
+2026-10-26,BMRI,deepseek,agen_berita,tidak_valid,2,4,1,3,3,G+N→N→N,BMRI Mandiri | BMRI prospek outlook 2026 | BMRI saham turun turun sentimen negatif,False
+2026-10-26,BBNI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBNI | BBNI buyback Danantara rekomendasi,False
+2026-10-27,BBCA,deepseek,agen_berita,valid,1,7,1,6,6,G+N→N→N→N→N→N,BBCA Bank Central Asia | BBCA saham harga turun tekanan | BBCA fundamental dividen dana investor | BBCA rekomendasi analis target harga | BBCA koreksi anjlok sektoral MSCI | BBCA net buy domestik foreign sell,False
+2026-10-27,BBRI,deepseek,agen_berita,valid,2,5,1,4,3,G+N→N+N→N,BBRI | BBRI buyback | BBRI kinerja laba | BBRI asing jual tekanan,False
+2026-10-27,BMRI,deepseek,agen_berita,valid,2,3,1,2,2,G+N→N,BMRI Bank Mandiri | BMRI rekomendasi saham kinerja,False
+2026-10-27,BBNI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBNI kinerja laba rekomendasi,False
+2026-10-28,BBCA,deepseek,agen_berita,valid,2,3,1,2,2,G+N→N,BBCA Bank Central Asia | BBCA buyback saham sentimen,False
+2026-10-28,BBRI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBRI | BBRI kinerja laba kredit,False
+2026-10-28,BMRI,deepseek,agen_berita,valid,1,5,2,3,2,G+N+N+N→G,BMRI | Bank Mandiri | saham Bank Mandiri,False
+2026-10-28,BBNI,deepseek,agen_berita,valid,1,3,2,1,2,G+N→G,BBNI,False
+2026-10-29,BBCA,deepseek,agen_berita,valid,1,5,1,4,4,G+N→N→N→N,BBCA | BBCA saham melemah jual bersih asing | BBCA laba kredit kuartal III 2026 | BBCA MSCI net sell asing,False
+2026-10-29,BBRI,deepseek,agen_berita,valid,1,4,1,3,3,G+N→N→N,BBRI Bank Rakyat Indonesia | BBRI laba kredit kinerja | BBRI buyback saham,False
+2026-10-29,BMRI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BMRI Bank Mandiri,False
+2026-10-29,BBNI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBNI | BBNI asing net sell sentimen teknikal,False
+2026-10-30,BBCA,deepseek,agen_berita,valid,1,3,2,1,2,G+N→G,BBCA Bank Central Asia,False
+2026-10-30,BBRI,deepseek,agen_berita,valid,2,5,1,4,3,G+N→N→N+N,BBRI | BBRI rekomendasi teknikal support resistance | BBRI buyback fundamental kinerja | BBRI asing jual sentimen pasar,False
+2026-10-30,BMRI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BMRI Bank Mandiri | BMRI kinerja kuartal III 2026 laba,False
+2026-10-30,BBNI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-02,BBCA,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBCA Bank Central Asia | BBCA turun koreksi tekanan sentimen,False
+2026-11-02,BBRI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBRI | BBRI kinerja laba kredit,False
+2026-11-02,BMRI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BMRI Bank Mandiri | BMRI melemah turun kredit risiko,False
+2026-11-02,BBNI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBNI | BBNI buyback kinerja laba,False
+2026-11-03,BBCA,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBCA Bank Central Asia | BBCA rekomendasi analis teknikal,False
+2026-11-03,BBRI,deepseek,agen_berita,valid,2,4,1,3,2,G+N→N+N,BBRI | BBRI kinerja fundamental laba | BRI buyback saham,False
+2026-11-03,BMRI,deepseek,agen_berita,valid,2,5,1,4,3,G+N→N+N→N,BMRI Bank Mandiri | BMRI kredit macet risiko penurunan saham | Bank Mandiri laba rugi kinerja 2026 | BMRI rekomendasi analis target harga,False
+2026-11-03,BBNI,deepseek,agen_berita,tidak_valid,2,4,1,3,2,G+N→N+N,BBNI Bank Negara Indonesia | BBNI buyback saham dividen | saham bank BUMN IHSG asing net sell,False
+2026-11-04,BBCA,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBCA Bank Central Asia,False
+2026-11-04,BBRI,deepseek,agen_berita,valid,1,6,1,5,4,G+N→N+N→N→N,BBRI | BBRI buyback rekomendasi analis | BRI laba kinerja 2026 | BBRI turun melemah tekanan 2026 | BBRI rekomendasi teknikal support resistance,False
+2026-11-04,BMRI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BMRI Bank Mandiri | BMRI kinerja laba rugi,False
+2026-11-04,BBNI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBNI | BBNI kinerja laba kredit prospek,False
+2026-11-05,BBCA,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBCA Bank Central Asia | BBCA rekomendasi analis teknikal,False
+2026-11-05,BBRI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-05,BMRI,deepseek,agen_berita,valid,1,4,1,3,3,G+N→N→N,BMRI Bank Mandiri | BMRI laba kinerja rekomendasi | BMRI asing jual teknikal support,False
+2026-11-05,BBNI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-09,BBCA,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBCA Bank Central Asia | BBCA saham teknikal prospek,False
+2026-11-09,BBRI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-09,BMRI,deepseek,agen_berita,valid,1,4,1,3,3,G+N→N→N,BMRI Bank Mandiri | BMRI laba rugi kredit macet | BMRI dividen akuisisi right issue,False
+2026-11-09,BBNI,deepseek,agen_berita,valid,1,4,1,3,3,G+N→N→N,BBNI | BBNI prospek kinerja laba | BBNI rekomendasi analis November 2026,False
+2026-11-10,BBCA,deepseek,agen_berita,valid,1,4,1,3,3,G+N→N→N,BBCA Bank Central Asia | BBCA rekomendasi saham prospek | BBCA laba dividen kinerja 2026,False
+2026-11-10,BBRI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-10,BMRI,deepseek,agen_berita,valid,1,4,1,3,2,G+N→N+N,BMRI Bank Mandiri | BMRI kinerja laba rekomendasi saham | BMRI target harga teknikal,False
+2026-11-10,BBNI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-11,BBCA,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBCA Bank Central Asia | BBCA buyback asing net buy saham,False
+2026-11-11,BBRI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBRI Bank Rakyat Indonesia | BBRI kredit NPL mikrosegmen,False
+2026-11-11,BMRI,deepseek,agen_berita,valid,1,4,1,3,3,G+N→N→N,BMRI Bank Mandiri | BMRI kinerja kuartal III 2026 laba | BMRI saham teknikal support resistance,False
+2026-11-11,BBNI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-12,BBCA,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBCA Bank Central Asia | BBCA buyback asing net buy rebound,False
+2026-11-12,BBRI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-12,BMRI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BMRI Bank Mandiri | BMRI dividen rekomendasi analis,False
+2026-11-12,BBNI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-13,BBCA,deepseek,agen_berita,valid,1,5,1,4,4,G+N→N→N→N,BBCA Bank Central Asia | BBCA kinerja laba dividen 2026 | BBCA rekomendasi analis saham November | BBCA buyback saham 2026,False
+2026-11-13,BBRI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-13,BMRI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BMRI Bank Mandiri | BMRI kredit NPL dividen,False
+2026-11-13,BBNI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-16,BBCA,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBCA Bank Central Asia | BBCA kinerja laba kredit,False
+2026-11-16,BBRI,deepseek,agen_berita,valid,1,4,1,3,3,G+N→N→N,BBRI | BBRI kinerja laba kredit | BBRI asing beli akumulasi,False
+2026-11-16,BMRI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BMRI Bank Mandiri | BMRI rekomendasi analis target harga,False
+2026-11-16,BBNI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-17,BBCA,deepseek,agen_berita,valid,2,3,1,2,2,G+N→N,BBCA Bank Central Asia | BBCA kinerja laba dividen,False
+2026-11-17,BBRI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
+2026-11-17,BMRI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BMRI Bank Mandiri | BMRI kredit NPL dividen,False
+2026-11-17,BBNI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBNI | BBNI kredit kinerja prospek,False
+2026-11-18,BBCA,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBCA Bank Central Asia | BBCA koreksi teknikal overbought,False
+2026-11-18,BBRI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBRI | BBRI laba kinerja fundamental,False
+2026-11-18,BMRI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BMRI Bank Mandiri | BMRI rekomendasi saham November 2026,False
+2026-11-18,BBNI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-19,BBCA,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBCA Bank Central Asia | BBCA kinerja prospek dividen,False
+2026-11-19,BBRI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBRI | BBRI laba kredit kinerja,False
+2026-11-19,BMRI,deepseek,agen_berita,valid,1,4,2,2,3,G+N→N→G,BMRI Mandiri | BMRI laba kredit NIM rekomendasi,False
+2026-11-19,BBNI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-20,BBCA,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBCA Bank Central Asia | BBCA kinerja laba kuartal,False
+2026-11-20,BBRI,deepseek,agen_berita,valid,1,5,1,4,4,G+N→N→N→N,BBRI | BBRI laba kredit kinerja | BBRI asing net sell tekanan | BBRI konsolidasi resistance support,False
+2026-11-20,BMRI,deepseek,agen_berita,valid,1,4,1,3,3,G+N→N→N,BMRI Bank Mandiri | BMRI asing net sell rekomendasi saham | BMRI NIM margin kinerja 2026,False
+2026-11-20,BBNI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-23,BBCA,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBCA Bank Central Asia,False
+2026-11-23,BBRI,deepseek,agen_berita,valid,1,4,1,3,2,G+N+N→N,BBRI | BRI laba kredit | BBRI overbought koreksi teknikal,False
+2026-11-23,BMRI,deepseek,agen_berita,valid,1,4,1,3,2,G+N→N+N,BMRI Bank Mandiri | BMRI saham teknikal overbought koreksi | BMRI rekomendasi analis November 2026,False
+2026-11-23,BBNI,deepseek,agen_berita,valid,1,4,1,3,2,G+N→N+N,BBNI | BBNI laba kinerja 2026 | BBNI rekomendasi saham,False
+2026-11-24,BBCA,deepseek,agen_berita,valid,1,5,1,4,2,G+N+N→N+N,BBCA | Bank Central Asia | BBCA koreksi profit taking | BBCA teknikal net buy asing November 2026,False
+2026-11-24,BBRI,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBRI | BBRI overbought koreksi teknikal,False
+2026-11-24,BMRI,deepseek,agen_berita,valid,1,5,2,3,2,G+N+N+N→G,BMRI Bank Mandiri | saham BMRI | Bank Mandiri laba,False
+2026-11-24,BBNI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-25,BBCA,deepseek,agen_berita,valid,2,4,1,3,3,G+N→N→N,BBCA Bank Central Asia | BBCA teknikal overbought koreksi | BBCA cum dividen ex dividen November 2026,False
+2026-11-25,BBRI,deepseek,agen_berita,valid,1,5,1,4,4,G+N→N→N→N,BBRI Bank Rakyat Indonesia | BBRI kinerja laba kredit | BBRI rekomendasi analis target harga | BBRI overbought koreksi teknikal,False
+2026-11-25,BMRI,deepseek,agen_berita,valid,1,8,1,7,7,G+N→N→N→N→N→N→N,BMRI Bank Mandiri | BMRI asing jual foreign sell | BMRI rekomendasi analis November 2026 | BMRI overbought teknikal koreksi | BMRI laba bersih kuartal III 2026 | BMRI RSI jenuh beli koreksi teknikal | BMRI net sell asing 23 November 2026,False
+2026-11-25,BBNI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-26,BBCA,deepseek,agen_berita,valid,1,3,1,2,2,G+N→N,BBCA | BBCA kinerja laba kredit 2026,False
+2026-11-26,BBRI,deepseek,agen_berita,valid,1,5,1,4,4,G+N→N→N→N,BBRI Bank Rakyat Indonesia | BBRI koreksi teknikal overbought | BBRI resistance support teknikal | BBRI dividen buyback aksi korporasi,False
+2026-11-26,BMRI,deepseek,agen_berita,valid,2,6,1,5,4,G+N→N+N→N→N,BMRI Bank Mandiri | BMRI koreksi turun risiko | Bank Mandiri saham rekomendasi analis | BMRI overbought koreksi teknikal | BMRI profit taking koreksi harga,False
+2026-11-26,BBNI,deepseek,agen_berita,valid,1,2,1,1,1,G+N,BBNI,False
+2026-11-27,BBCA,deepseek,agen_berita,valid,1,6,1,5,5,G+N→N→N→N→N,BBCA Bank Central Asia | BBCA dividen cum date November 2026 | BBCA teknikal overbought koreksi | BBCA prospek saham rekomendasi analis | BBCA kredit macet NPL kualitas aset,False
+2026-11-27,BBRI,deepseek,agen_berita,valid,1,8,1,7,7,G+N→N→N→N→N→N→N,BBRI Bank Rakyat Indonesia | BBRI prospek rekomendasi analis | BBRI overbought koreksi teknikal | BBRI kredit macet NPL risiko | BBRI dividen buyback aksi korporasi | BBRI teknikal jenuh beli koreksi | BBRI IHSG pasar sentimen November,False
+2026-11-27,BMRI,deepseek,agen_berita,valid,1,5,1,4,3,G+N→N+N→N,BMRI Bank Mandiri | BMRI saham koreksi turun risiko | Bank Mandiri kredit macet NPL | BMRI overbought teknikal koreksi,False
+2026-11-27,BBNI,deepseek,agen_berita,valid,1,5,1,4,3,G+N→N+N→N,BBNI | BBNI laba rugi kredit | BBNI rekomendasi teknikal | BBNI overbought koreksi,False
+2026-10-26,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-26,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-26,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-26,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-27,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-27,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-27,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-27,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-28,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-28,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-28,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-28,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-29,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-29,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-29,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-29,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-30,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-30,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-30,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-30,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-02,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-02,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-02,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-02,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-03,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-03,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-03,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-03,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-04,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-04,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-04,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-04,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-05,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-05,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-05,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-05,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-09,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-09,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-09,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-09,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-10,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-10,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-10,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-10,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-11,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-11,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-11,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-11,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-12,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-12,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-12,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-12,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-13,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-13,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-13,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-13,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-16,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-16,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-16,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-16,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-17,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-17,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-17,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-17,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-18,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-18,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-18,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-18,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-19,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-19,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-19,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-19,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-20,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-20,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-20,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-20,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-23,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-23,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-23,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-23,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-24,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-24,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-24,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-24,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-25,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-25,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-25,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-25,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-26,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-26,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-26,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-26,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-27,BBCA,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-27,BBRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-27,BMRI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-27,BBNI,claude,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-26,BBCA,deepseek,agen_tanpa_berita,valid,2,1,1,0,1,G,,False
+2026-10-26,BBRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-10-26,BMRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-26,BBNI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-10-27,BBCA,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-27,BBRI,deepseek,agen_tanpa_berita,valid,2,2,2,0,2,G→G,,False
+2026-10-27,BMRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-10-27,BBNI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-10-28,BBCA,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-10-28,BBRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-10-28,BMRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-10-28,BBNI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-29,BBCA,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-29,BBRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-29,BMRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-10-29,BBNI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-10-30,BBCA,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-10-30,BBRI,deepseek,agen_tanpa_berita,tidak_valid,2,2,2,0,2,G→G,,False
+2026-10-30,BMRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-10-30,BBNI,deepseek,agen_tanpa_berita,valid,2,1,1,0,1,G,,False
+2026-11-02,BBCA,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-02,BBRI,deepseek,agen_tanpa_berita,valid,1,3,3,0,3,G→G→G,,False
+2026-11-02,BMRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-02,BBNI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-03,BBCA,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-03,BBRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-03,BMRI,deepseek,agen_tanpa_berita,tidak_valid,2,8,8,0,8,G→G→G→G→G→G→G→G,,True
+2026-11-03,BBNI,deepseek,agen_tanpa_berita,tidak_valid,2,1,1,0,1,G,,False
+2026-11-04,BBCA,deepseek,agen_tanpa_berita,tidak_valid,2,2,2,0,2,G→G,,False
+2026-11-04,BBRI,deepseek,agen_tanpa_berita,valid,1,4,4,0,4,G→G→G→G,,False
+2026-11-04,BMRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-04,BBNI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-05,BBCA,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-05,BBRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-05,BMRI,deepseek,agen_tanpa_berita,valid,2,2,2,0,2,G→G,,False
+2026-11-05,BBNI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-09,BBCA,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-09,BBRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-09,BMRI,deepseek,agen_tanpa_berita,valid,1,4,4,0,4,G→G→G→G,,False
+2026-11-09,BBNI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-10,BBCA,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-10,BBRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-10,BMRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-10,BBNI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-11,BBCA,deepseek,agen_tanpa_berita,tidak_valid,2,2,2,0,2,G→G,,False
+2026-11-11,BBRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-11,BMRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-11,BBNI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-12,BBCA,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-12,BBRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-12,BMRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-12,BBNI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-13,BBCA,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-13,BBRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-13,BMRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-13,BBNI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-16,BBCA,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-16,BBRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-16,BMRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-16,BBNI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-17,BBCA,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-17,BBRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-17,BMRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-17,BBNI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-18,BBCA,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-18,BBRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-18,BMRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-18,BBNI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-19,BBCA,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-19,BBRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-19,BMRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-19,BBNI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-20,BBCA,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-20,BBRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-20,BMRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-20,BBNI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-23,BBCA,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-23,BBRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-23,BMRI,deepseek,agen_tanpa_berita,valid,2,1,1,0,1,G,,False
+2026-11-23,BBNI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-24,BBCA,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-24,BBRI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-24,BMRI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-24,BBNI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-25,BBCA,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False
+2026-11-25,BBRI,deepseek,agen_tanpa_berita,valid,2,5,5,0,5,G→G→G→G→G,,False
+2026-11-25,BMRI,deepseek,agen_tanpa_berita,tidak_valid,2,8,8,0,8,G→G→G→G→G→G→G→G,,True
+2026-11-25,BBNI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-26,BBCA,deepseek,agen_tanpa_berita,valid,1,3,3,0,3,G→G→G,,False
+2026-11-26,BBRI,deepseek,agen_tanpa_berita,valid,2,5,5,0,5,G→G→G→G→G,,False
+2026-11-26,BMRI,deepseek,agen_tanpa_berita,valid,2,2,2,0,2,G→G,,False
+2026-11-26,BBNI,deepseek,agen_tanpa_berita,valid,1,2,2,0,2,G→G,,False
+2026-11-27,BBCA,deepseek,agen_tanpa_berita,valid,1,3,3,0,3,G→G→G,,False
+2026-11-27,BBRI,deepseek,agen_tanpa_berita,tidak_valid,2,8,8,0,8,G→G→G→G→G→G→G→G,,True
+2026-11-27,BMRI,deepseek,agen_tanpa_berita,valid,1,3,3,0,3,G→G→G,,False
+2026-11-27,BBNI,deepseek,agen_tanpa_berita,valid,1,1,1,0,1,G,,False

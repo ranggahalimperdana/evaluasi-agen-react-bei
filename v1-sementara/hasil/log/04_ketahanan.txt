@@ -1,0 +1,31 @@
+==============================================================================
+04 - KETAHANAN: PROFIL HORIZON DAN UJI KEPEKAAN AMBANG
+==============================================================================
+Dijalankan          : 2026-11-30 21:07:19 WIB (Python 3.13.18)
+Commit repo utama   : c12192430a39400e07ce8e53548de480ea0f7f37
+Sidik data masukan  : 9e3a3083613cada20e5893e7cadeb43e0d8fae400f6a927dc8199b552878cdad (722 berkas, hanya dibaca)
+Sidik rumus inti.py          : 8714125b436e1d2903344a94728a45cba9f2621621ee03251de0788291961032
+Sidik rumus pembanding.py    : 695e6e469d4c06642e4ad5273f860285931ddf637bc11c2ae880239e160c3311
+Sidik rumus klaim_numerik.py : 87e74b1885d74e04b77f1a76f4253a50270756006beab7ea37bd5ff387e6422f
+Batas data / label  : run s.d. 2026-11-27; label T+5 s.d. 2026-11-20; harga dari snapshot 2026-11-27
+------------------------------------------------------------------------------
+Kasus: 76 (2026-10-26 s.d. 2026-11-20)
+
+Macro-F1 per horizon (ambang 2%); kolom pertama = sebaran kunci BUY/HOLD/SELL
+                        Claude A        Claude B        Claude C      DeepSeek A      DeepSeek B      DeepSeek C             RSI Momentum 5 hari      Selalu BUY     Selalu HOLD
+T+1  13/ 54/  9           0.329           0.288           0.229           0.313           0.339           0.241           0.305           0.230           0.097           0.277
+T+2  26/ 35/ 15           0.377           0.359           0.276           0.282           0.340           0.316           0.293           0.366           0.170           0.210
+T+3  32/ 27/ 17           0.358           0.254           0.239           0.293           0.344           0.357           0.177           0.353           0.198           0.175
+T+4  34/ 27/ 15           0.285           0.287           0.260           0.250           0.270           0.312           0.176           0.283           0.206           0.175
+T+5  38/ 26/ 12           0.203           0.207           0.166           0.199           0.194           0.250           0.169           0.233           0.222           0.170
+
+Macro-F1 per ambang label (horizon T+5; momentum tidak diikutkan)
+                        Claude A        Claude B        Claude C      DeepSeek A      DeepSeek B      DeepSeek C             RSI      Selalu BUY     Selalu HOLD
+±1.0%  43/ 18/ 15           0.192           0.206           0.164           0.195           0.202           0.262           0.143           0.241           0.128
+±1.5%  39/ 23/ 14           0.213           0.216           0.177           0.211           0.204           0.254           0.152           0.226           0.155
+±2.0%  38/ 26/ 12           0.203           0.207           0.166           0.199           0.194           0.250           0.169           0.222           0.170
+±2.5%  34/ 30/ 12           0.228           0.221           0.184           0.210           0.203           0.278           0.191           0.206           0.189
+±3.0%  33/ 32/ 11           0.247           0.239           0.201           0.228           0.223           0.243           0.202           0.202           0.198
+
+Selisih Macro-F1 Claude A dan DeepSeek A di semua ambang: paling besar 0.019
+Berkas: hasil/data/ketahanan_horizon.csv, hasil/data/ketahanan_ambang.csv

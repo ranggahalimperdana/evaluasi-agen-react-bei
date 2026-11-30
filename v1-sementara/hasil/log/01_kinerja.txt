@@ -1,0 +1,46 @@
+==============================================================================
+01 - KINERJA KLASIFIKASI SEMENTARA (RQ1, RQ2, RQ3 bagian kinerja)
+==============================================================================
+Dijalankan          : 2026-11-30 21:07:18 WIB (Python 3.13.18)
+Commit repo utama   : c12192430a39400e07ce8e53548de480ea0f7f37
+Sidik data masukan  : 9e3a3083613cada20e5893e7cadeb43e0d8fae400f6a927dc8199b552878cdad (722 berkas, hanya dibaca)
+Sidik rumus inti.py          : 8714125b436e1d2903344a94728a45cba9f2621621ee03251de0788291961032
+Sidik rumus pembanding.py    : 695e6e469d4c06642e4ad5273f860285931ddf637bc11c2ae880239e160c3311
+Sidik rumus klaim_numerik.py : 87e74b1885d74e04b77f1a76f4253a50270756006beab7ea37bd5ff387e6422f
+Batas data / label  : run s.d. 2026-11-27; label T+5 s.d. 2026-11-20; harga dari snapshot 2026-11-27
+------------------------------------------------------------------------------
+Tanggal dinilai : 19 hari bursa (2026-10-26 s.d. 2026-11-20)
+Tanggal hilang  : ['2026-11-06'] (tidak diganti, sesuai K4)
+Kasus           : 76 per model per kondisi
+Sebaran kunci T+5 (±2%): BUY 38, HOLD 26, SELL 12
+
+Pelaku               n  Akurasi  Macro-F1  Rec BUY  Rec HOLD  Rec SELL   Keputusan BUY/HOLD/SELL/tidak valid
+Claude A            76    0,276     0,203     0,39      0,23      0,00   35/35/5/1
+Claude B            76    0,237     0,207     0,18      0,38      0,08   22/50/4/0
+Claude C            76    0,224     0,166     0,26      0,27      0,00   28/46/1/1
+DeepSeek A          76    0,263     0,199     0,32      0,31      0,00   29/41/4/2
+DeepSeek B          76    0,197     0,194     0,16      0,27      0,17   20/37/14/5
+DeepSeek C          76    0,276     0,250     0,37      0,19      0,17   40/29/7/0
+RSI                 76    0,303     0,169     0,03      0,85      0,00   3/70/3/0
+Momentum 5 hari     76    0,289     0,233     0,45      0,12      0,17   44/12/20/0
+Selalu BUY          76    0,500     0,222     1,00      0,00      0,00   76/0/0/0
+Selalu HOLD         76    0,342     0,170     0,00      1,00      0,00   0/76/0/0
+
+Perbandingan berpasangan (selisih = kiri - kanan; deskriptif, tanpa uji):
+  H1   Claude A vs DeepSeek A : selisih akurasi +0.013, selisih Macro-F1 +0.004; hanya kiri benar 8, hanya kanan benar 7; keputusan sama 54/76
+  H2   Claude A vs Claude B   : selisih akurasi +0.039, selisih Macro-F1 -0.005; hanya kiri benar 9, hanya kanan benar 6; keputusan sama 53/76
+  H3   DeepSeek A vs DeepSeek B : selisih akurasi +0.066, selisih Macro-F1 +0.005; hanya kiri benar 12, hanya kanan benar 7; keputusan sama 49/76
+  RQ3  Claude A vs Claude C   : selisih akurasi +0.053, selisih Macro-F1 +0.037; hanya kiri benar 7, hanya kanan benar 3; keputusan sama 58/76
+  RQ3  DeepSeek A vs DeepSeek C : selisih akurasi -0.013, selisih Macro-F1 -0.051; hanya kiri benar 7, hanya kanan benar 8; keputusan sama 48/76
+
+Confusion matrix Claude A (baris = kunci, kolom = keputusan BUY/HOLD/SELL/tidak valid):
+   BUY   [15, 20, 2, 1]
+   HOLD  [17, 6, 3, 0]
+   SELL  [3, 9, 0, 0]
+
+Confusion matrix DeepSeek A (baris = kunci, kolom = keputusan BUY/HOLD/SELL/tidak valid):
+   BUY   [12, 22, 3, 1]
+   HOLD  [17, 8, 1, 0]
+   SELL  [0, 11, 0, 1]
+
+Berkas: hasil/data/ringkasan_kinerja.csv, hasil/data/perbandingan_berpasangan.csv

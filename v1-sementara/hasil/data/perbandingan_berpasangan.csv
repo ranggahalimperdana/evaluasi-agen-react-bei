@@ -1,0 +1,6 @@
+kode,kiri,kanan,selisih_akurasi,selisih_macro_f1,hanya_kiri_benar,hanya_kanan_benar,keputusan_sama,n
+H1,Claude A,DeepSeek A,0.0132,0.0036,8,7,54,76
+H2,Claude A,Claude B,0.0395,-0.0046,9,6,53,76
+H3,DeepSeek A,DeepSeek B,0.0658,0.0047,12,7,49,76
+RQ3,Claude A,Claude C,0.0526,0.0367,7,3,58,76
+RQ3,DeepSeek A,DeepSeek C,-0.0132,-0.0514,7,8,48,76
