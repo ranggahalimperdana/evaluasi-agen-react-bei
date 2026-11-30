@@ -1,0 +1,151 @@
+horizon,nama,label,jumlah_label,keputusan_buy,keputusan_hold,keputusan_sell,tidak_valid
+T+1,Claude A,BUY,13,5,7,0,1
+T+1,Claude A,HOLD,54,29,22,3,0
+T+1,Claude A,SELL,9,1,6,2,0
+T+1,Claude B,BUY,13,2,11,0,0
+T+1,Claude B,HOLD,54,20,31,3,0
+T+1,Claude B,SELL,9,0,8,1,0
+T+1,Claude C,BUY,13,3,10,0,0
+T+1,Claude C,HOLD,54,25,27,1,1
+T+1,Claude C,SELL,9,0,9,0,0
+T+1,DeepSeek A,BUY,13,5,7,1,0
+T+1,DeepSeek A,HOLD,54,24,26,2,2
+T+1,DeepSeek A,SELL,9,0,8,1,0
+T+1,DeepSeek B,BUY,13,2,7,2,2
+T+1,DeepSeek B,HOLD,54,18,25,8,3
+T+1,DeepSeek B,SELL,9,0,5,4,0
+T+1,DeepSeek C,BUY,13,5,7,1,0
+T+1,DeepSeek C,HOLD,54,32,17,5,0
+T+1,DeepSeek C,SELL,9,3,5,1,0
+T+1,RSI,BUY,13,1,12,0,0
+T+1,RSI,HOLD,54,2,49,3,0
+T+1,RSI,SELL,9,0,9,0,0
+T+1,Momentum 5 hari,BUY,13,6,1,6,0
+T+1,Momentum 5 hari,HOLD,54,34,9,11,0
+T+1,Momentum 5 hari,SELL,9,4,2,3,0
+T+1,Selalu BUY,BUY,13,13,0,0,0
+T+1,Selalu BUY,HOLD,54,54,0,0,0
+T+1,Selalu BUY,SELL,9,9,0,0,0
+T+1,Selalu HOLD,BUY,13,0,13,0,0
+T+1,Selalu HOLD,HOLD,54,0,54,0,0
+T+1,Selalu HOLD,SELL,9,0,9,0,0
+T+2,Claude A,BUY,26,14,12,0,0
+T+2,Claude A,HOLD,35,19,13,2,1
+T+2,Claude A,SELL,15,2,10,3,0
+T+2,Claude B,BUY,26,7,18,1,0
+T+2,Claude B,HOLD,35,15,20,0,0
+T+2,Claude B,SELL,15,0,12,3,0
+T+2,Claude C,BUY,26,9,17,0,0
+T+2,Claude C,HOLD,35,19,15,0,1
+T+2,Claude C,SELL,15,0,14,1,0
+T+2,DeepSeek A,BUY,26,11,14,0,1
+T+2,DeepSeek A,HOLD,35,18,13,3,1
+T+2,DeepSeek A,SELL,15,0,14,1,0
+T+2,DeepSeek B,BUY,26,5,15,3,3
+T+2,DeepSeek B,HOLD,35,15,14,5,1
+T+2,DeepSeek B,SELL,15,0,8,6,1
+T+2,DeepSeek C,BUY,26,12,12,2,0
+T+2,DeepSeek C,HOLD,35,23,10,2,0
+T+2,DeepSeek C,SELL,15,5,7,3,0
+T+2,RSI,BUY,26,2,23,1,0
+T+2,RSI,HOLD,35,1,33,1,0
+T+2,RSI,SELL,15,0,14,1,0
+T+2,Momentum 5 hari,BUY,26,16,3,7,0
+T+2,Momentum 5 hari,HOLD,35,21,7,7,0
+T+2,Momentum 5 hari,SELL,15,7,2,6,0
+T+2,Selalu BUY,BUY,26,26,0,0,0
+T+2,Selalu BUY,HOLD,35,35,0,0,0
+T+2,Selalu BUY,SELL,15,15,0,0,0
+T+2,Selalu HOLD,BUY,26,0,26,0,0
+T+2,Selalu HOLD,HOLD,35,0,35,0,0
+T+2,Selalu HOLD,SELL,15,0,15,0,0
+T+3,Claude A,BUY,32,15,14,2,1
+T+3,Claude A,HOLD,27,16,11,0,0
+T+3,Claude A,SELL,17,4,10,3,0
+T+3,Claude B,BUY,32,7,24,1,0
+T+3,Claude B,HOLD,27,14,12,1,0
+T+3,Claude B,SELL,17,1,14,2,0
+T+3,Claude C,BUY,32,10,22,0,0
+T+3,Claude C,HOLD,27,16,10,0,1
+T+3,Claude C,SELL,17,2,14,1,0
+T+3,DeepSeek A,BUY,32,12,18,1,1
+T+3,DeepSeek A,HOLD,27,16,10,1,0
+T+3,DeepSeek A,SELL,17,1,13,2,1
+T+3,DeepSeek B,BUY,32,7,16,5,4
+T+3,DeepSeek B,HOLD,27,12,12,3,0
+T+3,DeepSeek B,SELL,17,1,9,6,1
+T+3,DeepSeek C,BUY,32,15,15,2,0
+T+3,DeepSeek C,HOLD,27,17,9,1,0
+T+3,DeepSeek C,SELL,17,8,5,4,0
+T+3,RSI,BUY,32,1,30,1,0
+T+3,RSI,HOLD,27,2,23,2,0
+T+3,RSI,SELL,17,0,17,0,0
+T+3,Momentum 5 hari,BUY,32,16,7,9,0
+T+3,Momentum 5 hari,HOLD,27,20,4,3,0
+T+3,Momentum 5 hari,SELL,17,8,1,8,0
+T+3,Selalu BUY,BUY,32,32,0,0,0
+T+3,Selalu BUY,HOLD,27,27,0,0,0
+T+3,Selalu BUY,SELL,17,17,0,0,0
+T+3,Selalu HOLD,BUY,32,0,32,0,0
+T+3,Selalu HOLD,HOLD,27,0,27,0,0
+T+3,Selalu HOLD,SELL,17,0,17,0,0
+T+4,Claude A,BUY,34,16,16,2,0
+T+4,Claude A,HOLD,27,15,9,2,1
+T+4,Claude A,SELL,15,4,10,1,0
+T+4,Claude B,BUY,34,8,24,2,0
+T+4,Claude B,HOLD,27,13,14,0,0
+T+4,Claude B,SELL,15,1,12,2,0
+T+4,Claude C,BUY,34,11,23,0,0
+T+4,Claude C,HOLD,27,15,11,0,1
+T+4,Claude C,SELL,15,2,12,1,0
+T+4,DeepSeek A,BUY,34,12,20,1,1
+T+4,DeepSeek A,HOLD,27,16,9,2,0
+T+4,DeepSeek A,SELL,15,1,12,1,1
+T+4,DeepSeek B,BUY,34,6,18,6,4
+T+4,DeepSeek B,HOLD,27,13,10,4,0
+T+4,DeepSeek B,SELL,15,1,9,4,1
+T+4,DeepSeek C,BUY,34,14,17,3,0
+T+4,DeepSeek C,HOLD,27,18,8,1,0
+T+4,DeepSeek C,SELL,15,8,4,3,0
+T+4,RSI,BUY,34,1,32,1,0
+T+4,RSI,HOLD,27,2,23,2,0
+T+4,RSI,SELL,15,0,15,0,0
+T+4,Momentum 5 hari,BUY,34,16,8,10,0
+T+4,Momentum 5 hari,HOLD,27,19,3,5,0
+T+4,Momentum 5 hari,SELL,15,9,1,5,0
+T+4,Selalu BUY,BUY,34,34,0,0,0
+T+4,Selalu BUY,HOLD,27,27,0,0,0
+T+4,Selalu BUY,SELL,15,15,0,0,0
+T+4,Selalu HOLD,BUY,34,0,34,0,0
+T+4,Selalu HOLD,HOLD,27,0,27,0,0
+T+4,Selalu HOLD,SELL,15,0,15,0,0
+T+5,Claude A,BUY,38,15,20,2,1
+T+5,Claude A,HOLD,26,17,6,3,0
+T+5,Claude A,SELL,12,3,9,0,0
+T+5,Claude B,BUY,38,7,29,2,0
+T+5,Claude B,HOLD,26,15,10,1,0
+T+5,Claude B,SELL,12,0,11,1,0
+T+5,Claude C,BUY,38,10,28,0,0
+T+5,Claude C,HOLD,26,17,7,1,1
+T+5,Claude C,SELL,12,1,11,0,0
+T+5,DeepSeek A,BUY,38,12,22,3,1
+T+5,DeepSeek A,HOLD,26,17,8,1,0
+T+5,DeepSeek A,SELL,12,0,11,0,1
+T+5,DeepSeek B,BUY,38,6,20,8,4
+T+5,DeepSeek B,HOLD,26,14,7,4,1
+T+5,DeepSeek B,SELL,12,0,10,2,0
+T+5,DeepSeek C,BUY,38,14,20,4,0
+T+5,DeepSeek C,HOLD,26,20,5,1,0
+T+5,DeepSeek C,SELL,12,6,4,2,0
+T+5,RSI,BUY,38,1,36,1,0
+T+5,RSI,HOLD,26,2,22,2,0
+T+5,RSI,SELL,12,0,12,0,0
+T+5,Momentum 5 hari,BUY,38,17,8,13,0
+T+5,Momentum 5 hari,HOLD,26,18,3,5,0
+T+5,Momentum 5 hari,SELL,12,9,1,2,0
+T+5,Selalu BUY,BUY,38,38,0,0,0
+T+5,Selalu BUY,HOLD,26,26,0,0,0
+T+5,Selalu BUY,SELL,12,12,0,0,0
+T+5,Selalu HOLD,BUY,38,0,38,0,0
+T+5,Selalu HOLD,HOLD,26,0,26,0,0
+T+5,Selalu HOLD,SELL,12,0,12,0,0

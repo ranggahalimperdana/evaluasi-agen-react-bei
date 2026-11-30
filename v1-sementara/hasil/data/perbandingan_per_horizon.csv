@@ -1,0 +1,26 @@
+horizon,kode,kiri,kanan,selisih_akurasi,selisih_macro_f1,hanya_kiri_benar,hanya_kanan_benar,keputusan_sama,n
+T+1,H1,Claude A,DeepSeek A,-0.0395,0.0164,8,11,54,76
+T+1,H2,Claude A,Claude B,-0.0658,0.0414,8,13,53,76
+T+1,H3,DeepSeek A,DeepSeek B,0.0132,-0.0264,13,12,49,76
+T+1,RQ3,Claude A,Claude C,-0.0132,0.1007,7,8,58,76
+T+1,RQ3,DeepSeek A,DeepSeek C,0.1184,0.072,16,7,48,76
+T+2,H1,Claude A,DeepSeek A,0.0658,0.0944,11,6,54,76
+T+2,H2,Claude A,Claude B,0.0,0.0175,10,10,53,76
+T+2,H3,DeepSeek A,DeepSeek B,0.0,-0.0576,11,11,49,76
+T+2,RQ3,Claude A,Claude C,0.0658,0.1006,10,5,58,76
+T+2,RQ3,DeepSeek A,DeepSeek C,0.0,-0.0338,10,10,48,76
+T+3,H1,Claude A,DeepSeek A,0.0658,0.0658,11,6,54,76
+T+3,H2,Claude A,Claude B,0.1053,0.1046,12,4,53,76
+T+3,H3,DeepSeek A,DeepSeek B,-0.0132,-0.0511,9,10,49,76
+T+3,RQ3,Claude A,Claude C,0.1053,0.119,9,1,58,76
+T+3,RQ3,DeepSeek A,DeepSeek C,-0.0526,-0.0645,6,10,48,76
+T+4,H1,Claude A,DeepSeek A,0.0526,0.0344,10,6,54,76
+T+4,H2,Claude A,Claude B,0.0263,-0.0019,9,7,53,76
+T+4,H3,DeepSeek A,DeepSeek B,0.0263,-0.0199,10,8,49,76
+T+4,RQ3,Claude A,Claude C,0.0395,0.0243,7,4,58,76
+T+4,RQ3,DeepSeek A,DeepSeek C,-0.0395,-0.062,6,9,48,76
+T+5,H1,Claude A,DeepSeek A,0.0132,0.0036,8,7,54,76
+T+5,H2,Claude A,Claude B,0.0395,-0.0046,9,6,53,76
+T+5,H3,DeepSeek A,DeepSeek B,0.0658,0.0047,12,7,49,76
+T+5,RQ3,Claude A,Claude C,0.0526,0.0367,7,3,58,76
+T+5,RQ3,DeepSeek A,DeepSeek C,-0.0132,-0.0514,7,8,48,76

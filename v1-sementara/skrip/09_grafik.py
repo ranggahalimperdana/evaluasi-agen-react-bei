@@ -1,11 +1,12 @@
 """09 - Grafik SVG untuk README (versi terang dan gelap).
 
-Grafik dibuat HANYA dari berkas CSV di ../hasil/data, jadi siapa pun bisa membuat ulang
+Grafik dibuat HANYA dari file CSV di ../hasil/data, jadi siapa pun bisa membuat ulang
 grafiknya tanpa akses ke repo utama. Warna kategori memakai urutan tetap palet tervalidasi
 (biru, oranye, hijau toska, kuning, magenta); teks selalu memakai warna tinta, bukan warna seri.
 """
 
 import csv
+import math
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -100,7 +101,7 @@ def label_ujung(svg, item, x, y_min, y_max, jarak=16):
 
 
 def grafik_garis(nama, t, judul, sub, desk, x_label, seri, y_min, y_max, y_tik, fmt_tik, fmt_ujung,
-                 garis_acuan=None, titik_semua=False, tik_x=None, kanan=230):
+                 garis_acuan=None, titik_semua=False, tik_x=None, kanan=230, garis_nol=False):
     w, h = 900, 470
     svg = Svg(w, h, t, judul, sub, desk)
     y_leg = svg.legenda([(n, t["seri"][i], "garis") for i, (n, _) in enumerate(seri)])
@@ -112,6 +113,8 @@ def grafik_garis(nama, t, judul, sub, desk, x_label, seri, y_min, y_max, y_tik, 
         svg.garis(kiri, sy(v), kiri + lebar, sy(v), t["grid"])
         svg.teks(kiri - 8, sy(v) + 4, fmt_tik(v), 11, t["ink2"], "end")
     svg.garis(kiri, bawah, kiri + lebar, bawah, t["axis"])
+    if garis_nol and y_min < 0 < y_max:
+        svg.garis(kiri, sy(0), kiri + lebar, sy(0), t["axis"])
     for i in (tik_x or range(len(x_label))):
         svg.teks(sx(i), bawah + 18, x_label[i], 11, t["ink2"], "middle")
     if garis_acuan:
@@ -157,60 +160,150 @@ def grafik_batang(nama, t, judul, sub, desk, data):
     svg.simpan(nama)
 
 
-kinerja = {r["pelaku"]: float(r["macro_f1"]) for r in baca("ringkasan_kinerja.csv")}
+def grafik_per_bank(nama, t, judul, sub, desk, x_label, panel, seri_nama, y_min, y_max, y_tik, fmt_tik, tik_x):
+    """Grafik kecil berganda 2 x 2: satu panel per bank, skala sumbu-y sama untuk semua panel."""
+    w, h = 900, 740
+    svg = Svg(w, h, t, judul, sub, desk)
+    y_leg = svg.legenda([(n, t["seri"][i], "garis") for i, n in enumerate(seri_nama)])
+    atas0, kiri0, lebar_p, tinggi_p, jarak_x, jarak_y = y_leg + 20, 70, 350, 255, 100, 60
+    for k, (bank, seri) in enumerate(panel):
+        kol, bar_ = k % 2, k // 2
+        kiri = kiri0 + kol * (lebar_p + jarak_x)
+        atas = atas0 + bar_ * (tinggi_p + jarak_y) + 22
+        bawah = atas + tinggi_p - 22
+        sx = lambda i, kiri=kiri: kiri + i * lebar_p / (len(x_label) - 1)
+        sy = lambda v, atas=atas, bawah=bawah: bawah - (v - y_min) / (y_max - y_min) * (bawah - atas)
+        svg.teks(kiri, atas - 10, bank, 13, t["ink"], bobot=600)
+        for v in y_tik:
+            svg.garis(kiri, sy(v), kiri + lebar_p, sy(v), t["grid"])
+            svg.teks(kiri - 8, sy(v) + 4, fmt_tik(v), 11, t["ink2"], "end")
+        svg.garis(kiri, bawah, kiri + lebar_p, bawah, t["axis"])
+        for i in tik_x:
+            svg.teks(sx(i), bawah + 17, x_label[i], 11, t["ink2"], "middle")
+        svg.garis(kiri, sy(1_000_000), kiri + lebar_p, sy(1_000_000), t["ink2"], 1, putus=True)
+        for i, nilai in enumerate(seri):
+            pts = [(sx(j), sy(v)) for j, v in enumerate(nilai)]
+            svg.polyline(pts, t["seri"][i])
+            svg.titik(*pts[-1], t["seri"][i])
+    svg.simpan(nama)
+
+
+kinerja = {r["nama"]: float(r["macro_f1"]) for r in baca("ringkasan_kinerja.csv")}
 horizon = baca("ketahanan_horizon.csv")
 kurva = baca("paper_trading_kurva_harian.csv")
+kurva_bank = baca("paper_trading_kurva_per_bank.csv")
 harga = baca("pergerakan_harga_bank.csv")
+pt = {r["strategi"]: r for r in baca("paper_trading_ringkasan.csv")}
+pt_h = {(r["horizon"], r["strategi"]): r for r in baca("paper_trading_horizon_ringkasan.csv")}
 BLN = {"10": "Okt", "11": "Nov"}
 tgl = [f"{int(r['tanggal'][8:])} {BLN[r['tanggal'][5:7]]}" for r in kurva]
 tik_tgl = [i for i, r in enumerate(kurva) if i % 3 == 0 or i == len(kurva) - 1]
+BANK = ("BBCA", "BBRI", "BMRI", "BBNI")
+HZ = ["T+1", "T+2", "T+3", "T+4", "T+5"]
+
+
+def tanda(v, d=1):
+    """+1,2% / −1,2% / 0% dengan tanda minus yang benar."""
+    if round(v, d) == 0:
+        return "0%"
+    return ("+" if v > 0 else "−") + id_angka(abs(v), d) + "%"
+
+
+def gabung(daftar):
+    return daftar[0] if len(daftar) == 1 else ", ".join(daftar[:-1]) + " dan " + daftar[-1]
+
+
+# Teks grafik dihitung dari data, jadi tidak ada angka yang diketik tangan.
+NAMA_BL = {"RSI": "RSI", "Momentum 5 hari": "momentum", "Selalu BUY": "selalu BUY", "Selalu HOLD": "selalu HOLD"}
+agen_min, agen_maks = min(kinerja["Claude A"], kinerja["DeepSeek A"]), max(kinerja["Claude A"], kinerja["DeepSeek A"])
+bl_bawah = [NAMA_BL[n] for n in sorted(NAMA_BL, key=lambda n: kinerja[n]) if kinerja[n] < agen_min]
+bl_atas = [NAMA_BL[n] for n in sorted(NAMA_BL, key=lambda n: -kinerja[n]) if kinerja[n] > agen_maks]
+assert len(bl_bawah) + len(bl_atas) == 4 and bl_bawah and bl_atas
+urut_f1 = sorted(["Claude A", "DeepSeek A", *NAMA_BL], key=lambda n: -kinerja[n])
+
+NAMA_PT = ["Claude A (agen + berita)", "DeepSeek A (agen + berita)", "Momentum 5 hari", "Selalu BUY", "RSI"]
+LABEL_PT = {"Claude A (agen + berita)": "Claude A", "DeepSeek A (agen + berita)": "DeepSeek A",
+            "Momentum 5 hari": "Momentum", "Selalu BUY": "Selalu BUY", "RSI": "RSI"}
+rsi_tidak_beli = [b for b in BANK if pt["RSI"][f"transaksi_{b}"] == "0"]
+naik_bank = max(BANK, key=lambda b: float(harga[-1][b]))
+akhir_gab = {n: float(kurva[-1][n]) for n in NAMA_PT}
+pernah_rugi = [LABEL_PT[n] for n in NAMA_PT if min(float(r[n]) for r in kurva) < 4_000_000]
+puncak = LABEL_PT[max(NAMA_PT, key=lambda n: akhir_gab[n])]
+ret_h = {n: [float(pt_h[(h, n)]["return_gabungan_persen"]) for h in HZ] for n in NAMA_PT}
+bh = float(pt["Selalu BUY"]["return_gabungan_persen"])
+semua_h = [v for n in NAMA_PT for v in ret_h[n]] + [bh, 0.0]
+y_min_h, y_max_h = 2 * math.floor(min(semua_h) / 2), 2 * math.ceil(max(semua_h) / 2 + 0.25)
+terendah_harga = {b: min(range(1, len(harga)), key=lambda i: float(harga[i][b])) for b in BANK}
+assert all(harga[i]["tanggal"][5:7] == "11" for i in terendah_harga.values())
+hari_terendah = sorted({str(int(harga[i]["tanggal"][8:])) for i in terendah_harga.values()}, key=int)
 
 for mode, t in TEMA.items():
-    urut = sorted([("Claude A", True), ("DeepSeek A", True), ("Momentum 5 hari", False), ("Selalu BUY", False),
-                   ("Selalu HOLD", False), ("RSI", False)], key=lambda x: -kinerja[x[0]])
     grafik_batang(f"macro_f1_t5_{mode}.svg", t, "Macro-F1 pada horizon T+5 (ambang ±2%)",
                   ["Hasil sementara: 76 kasus, 26 Okt – 20 Nov 2026. Makin panjang makin baik.",
-                   "Kedua agen di atas RSI dan selalu HOLD, tetapi di bawah momentum dan selalu BUY."],
-                  "Batang horizontal Macro-F1: momentum 0,233; selalu BUY 0,222; Claude A 0,203; DeepSeek A 0,199; "
-                  "selalu HOLD 0,170; RSI 0,169.",
-                  [(n, kinerja[n], a) for n, a in urut])
+                   f"Kedua agen di atas {gabung(bl_bawah)}, tetapi di bawah {gabung(bl_atas)}."],
+                  "Batang horizontal Macro-F1: " + "; ".join(f"{NAMA_BL.get(n, n)} {id_angka(kinerja[n], 3)}" for n in urut_f1) + ".",
+                  [(n, kinerja[n], n in ("Claude A", "DeepSeek A")) for n in urut_f1])
 
-    seri_h = [("Claude A", [float(r["Claude A"]) for r in horizon]),
-              ("DeepSeek A", [float(r["DeepSeek A"]) for r in horizon]),
-              ("Momentum 5 hari", [float(r["Momentum 5 hari"]) for r in horizon])]
+    seri_h = [(n, [float(r[n]) for r in horizon]) for n in ("Claude A", "DeepSeek A", "Momentum 5 hari")]
     grafik_garis(f"profil_horizon_{mode}.svg", t, "Profil horizon: Macro-F1 agen kondisi A dibanding momentum",
                  ["76 kasus yang sama di setiap horizon. T+5 adalah horizon utama; T+1 – T+4 hanya eksploratif."],
-                 "Garis Macro-F1 dari T+1 sampai T+5 untuk Claude A, DeepSeek A, dan momentum 5 hari; ketiganya "
-                 "turun menuju T+5.",
+                 "Garis Macro-F1 dari T+1 sampai T+5: " + "; ".join(
+                     f"{n} " + ", ".join(id_angka(v, 3) for v in nilai) for n, nilai in seri_h) + ".",
                  [r["horizon"] for r in horizon], seri_h, 0.15, 0.40, [0.15, 0.20, 0.25, 0.30, 0.35, 0.40],
                  lambda v: id_angka(v, 2), lambda n, v: f"{n} {id_angka(v, 3)}", titik_semua=True, kanan=200)
 
-    nama_pt = ["Claude (agen + berita)", "DeepSeek (agen + berita)", "Momentum 5 hari", "Beli & tahan (selalu BUY)", "RSI"]
-    label_pt = {"Claude (agen + berita)": "Claude", "DeepSeek (agen + berita)": "DeepSeek",
-                "Momentum 5 hari": "Momentum", "Beli & tahan (selalu BUY)": "Beli & tahan", "RSI": "RSI"}
-    seri_pt = [(label_pt[n], [float(r[n]) for r in kurva]) for n in nama_pt]
-    grafik_garis(f"paper_trading_{mode}.svg", t, "Simulasi paper trading Rp1 juta per strategi (26 Okt – 27 Nov 2026)",
-                 ["Nilai harian bila semua saham dijual di harga tutup hari itu, sudah dipotong biaya.",
-                  "Di luar rancangan penelitian dan bukan saran investasi."],
-                 "Garis nilai portofolio harian lima strategi. Semua sempat di bawah modal awal Rp1 juta pada akhir "
-                 "Oktober sampai awal November, lalu naik; DeepSeek tertinggi di akhir.",
-                 tgl, seri_pt, 920_000, 1_120_000, [920_000, 960_000, 1_000_000, 1_040_000, 1_080_000, 1_120_000],
-                 lambda v: f"Rp{id_angka(v / 1000)} rb",
-                 lambda n, v: f"{n} Rp{id_angka(v)} ({'+' if v >= 1e6 else ''}{id_angka((v / 1e6 - 1) * 100, 1)}%)",
-                 garis_acuan=(1_000_000, "Modal awal Rp1.000.000"), tik_x=tik_tgl, kanan=250)
+    grafik_garis(f"paper_trading_horizon_{mode}.svg", t,
+                 "Simulasi per horizon: return gabungan empat bank (modal Rp4 juta per strategi)",
+                 ["BUY di hari T: beli di harga buka T+1, jual di harga tutup T+h. T+5 adalah horizon utama.",
+                  "Rp1 juta per strategi per bank, sudah dipotong biaya. Di luar rancangan penelitian; bukan saran investasi."],
+                 "Garis return gabungan per horizon: " + "; ".join(
+                     f"{LABEL_PT[n]} " + ", ".join(tanda(v) for v in ret_h[n]) for n in NAMA_PT)
+                 + f". Garis putus-putus = buy & hold pada simulasi ikut sinyal, {tanda(bh)}.",
+                 HZ, [(LABEL_PT[n], ret_h[n]) for n in NAMA_PT], y_min_h, y_max_h,
+                 list(range(y_min_h, y_max_h + 1, 2)), lambda v: tanda(v, 0), lambda n, v: f"{n} {tanda(v)}",
+                 garis_acuan=(bh, f"Buy & hold 27 Okt – 27 Nov: {tanda(bh)}"), titik_semua=True, kanan=170, garis_nol=True)
 
-    seri_hb = [(b, [float(r[b]) for r in harga]) for b in ("BBCA", "BBRI", "BMRI", "BBNI")]
+    panel = []
+    for b in BANK:
+        baris_b = [r for r in kurva_bank if r["bank"] == b]
+        panel.append((b, [[float(r[n]) for r in baris_b] for n in NAMA_PT]))
+    grafik_per_bank(f"paper_trading_per_bank_{mode}.svg", t,
+                    "Simulasi ikut sinyal: Rp1 juta per strategi di setiap bank (26 Okt – 27 Nov 2026)",
+                    ["Setiap bank dihitung terpisah dengan modal Rp1 juta (garis putus-putus). Nilai harian bila saham dijual",
+                     "di harga tutup, sudah dipotong biaya. Skala sumbu sama di keempat panel. Selalu BUY = buy & hold.",
+                     "Di luar rancangan penelitian; bukan saran investasi."],
+                    f"Empat panel, satu per bank, berisi garis nilai harian lima strategi dengan modal Rp1 juta. "
+                    f"Kenaikan terbesar ada di {naik_bank}"
+                    + (f"; RSI tidak pernah membeli {gabung(rsi_tidak_beli)}." if rsi_tidak_beli else "."),
+                    tgl, panel, [LABEL_PT[n] for n in NAMA_PT], 880_000, 1_240_000,
+                    [900_000, 1_000_000, 1_100_000, 1_200_000], lambda v: f"Rp{id_angka(v / 1e6, 1)} jt",
+                    [0, 9, 15, 24])
+
+    seri_pt = [(LABEL_PT[n], [float(r[n]) for r in kurva]) for n in NAMA_PT]
+    grafik_garis(f"paper_trading_gabungan_{mode}.svg", t,
+                 "Simulasi ikut sinyal, gabungan empat bank: modal Rp4 juta per strategi (26 Okt – 27 Nov 2026)",
+                 ["Jumlah nilai harian keempat bank (Rp1 juta per bank), bila saham dijual di harga tutup, sudah dipotong biaya.",
+                  "Selalu BUY = buy & hold. Di luar rancangan penelitian dan bukan saran investasi."],
+                 f"Garis nilai gabungan harian lima strategi dengan modal Rp4 juta. Yang sempat di bawah modal: "
+                 f"{gabung(pernah_rugi)}. Nilai akhir tertinggi: {puncak}.",
+                 tgl, seri_pt, 3_600_000, 4_600_000,
+                 [3_600_000, 3_800_000, 4_000_000, 4_200_000, 4_400_000, 4_600_000],
+                 lambda v: f"Rp{id_angka(v / 1e6, 1)} jt",
+                 lambda n, v: f"{n} Rp{id_angka(v)} ({tanda((v / 4e6 - 1) * 100)})",
+                 garis_acuan=(4_000_000, "Modal awal Rp4.000.000"), tik_x=tik_tgl, kanan=250)
+
+    seri_hb = [(b, [float(r[b]) for r in harga]) for b in BANK]
     grafik_garis(f"pergerakan_harga_{mode}.svg", t, "Pergerakan harga tutup empat bank",
-                 ["Perubahan dari harga tutup 26 Okt 2026 (%). Keempatnya turun sampai 3–4 Nov, lalu naik."],
-                 "Garis perubahan harga BBCA, BBRI, BMRI, dan BBNI dari 26 Oktober sampai 27 November 2026; "
-                 "BBCA naik paling kuat.",
+                 [f"Perubahan dari harga tutup 26 Okt 2026 (%). Titik terendah keempatnya ada di "
+                  f"{gabung(hari_terendah)} Nov, lalu naik."],
+                 "Garis perubahan harga dari 26 Oktober sampai 27 November 2026: " + "; ".join(
+                     f"{b} {tanda(float(harga[-1][b]))}" for b in BANK) + f". Kenaikan terbesar: {naik_bank}.",
                  tgl, seri_hb, -10, 25, [-10, -5, 0, 5, 10, 15, 20, 25],
-                 lambda v: f"{'+' if v > 0 else ''}{v}%",
-                 lambda n, v: f"{n} {'+' if v > 0 else ''}{id_angka(v, 1)}%",
-                 garis_acuan=None, tik_x=tik_tgl, kanan=150)
+                 lambda v: tanda(v, 0), lambda n, v: f"{n} {tanda(v)}",
+                 garis_acuan=None, tik_x=tik_tgl, kanan=150, garis_nol=True)
 
 print("=" * 78)
-print("09 - GRAFIK SVG (terang dan gelap), dibuat hanya dari berkas CSV di hasil/data")
+print("09 - GRAFIK SVG (terang dan gelap), dibuat hanya dari file CSV di hasil/data")
 print("=" * 78)
 for p in sorted(OUT.glob("*.svg")):
     print(f"{p.name:32} {p.stat().st_size:>7} byte")

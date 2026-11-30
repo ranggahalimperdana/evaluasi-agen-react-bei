@@ -1,5 +1,11 @@
-strategi,nilai_akhir,return_persen
-Claude (agen + berita),1033842,3.38
-DeepSeek (agen + berita),1054058,5.41
-Momentum 5 hari,1027385,2.74
-Beli & tahan (selalu BUY),1090110,9.01
+strategi,nilai_akhir_gabungan,return_persen
+Claude A (agen + berita),4135369,3.38
+DeepSeek A (agen + berita),4216231,5.41
+Claude B (agen tanpa berita),4075127,1.88
+DeepSeek B (agen tanpa berita),4076562,1.91
+Claude C (alur tetap),4157032,3.93
+DeepSeek C (alur tetap),4168937,4.22
+RSI,4105262,2.63
+Momentum 5 hari,4109540,2.74
+Selalu BUY,4360441,9.01
+Selalu HOLD,4000000,0.0

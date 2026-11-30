@@ -13,7 +13,7 @@ from _umum import BANK, KODE, KONDISI, MODEL, NAMA_MODEL, TIDAK_VALID, kepala, k
 kepala("03 - KONSISTENSI u1 vs u2")
 u2 = tanggal_u2()
 belum = [t for t in prereg()["ulangan"]["u2_tanggal"] if t not in u2]
-print(f"Hari undian yang sudah lewat: {u2}; belum berjalan: {belum}")
+print(f"Hari u2 yang sudah berjalan: {u2}; belum berjalan: {belum}")
 print(f"Pasangan per model per kondisi: {len(u2) * 4}\n")
 
 per_pasangan, ringkasan = [], []
@@ -36,4 +36,4 @@ for m in MODEL:
 
 tulis_csv("konsistensi_u1_u2.csv", list(per_pasangan[0]), per_pasangan)
 tulis_csv("ringkasan_konsistensi.csv", list(ringkasan[0]), ringkasan)
-print("\nBerkas: hasil/data/konsistensi_u1_u2.csv, hasil/data/ringkasan_konsistensi.csv")
+print("\nFile: hasil/data/konsistensi_u1_u2.csv, hasil/data/ringkasan_konsistensi.csv")

@@ -1,4 +1,4 @@
-tanggal,bank,model,kondisi,status,jumlah_percobaan,panggilan_alat,get_stock_data,search_news,ronde,pola,kueri_search_news,batas_langkah_tercapai
+tanggal,bank,model,kondisi,status,jumlah_percobaan,panggilan_alat,get_stock_data,search_news,putaran,pola,kueri_search_news,batas_langkah_tercapai
 2026-10-26,BBCA,claude,agen_berita,valid,1,2,1,1,1,G+N,BBCA,False
 2026-10-26,BBRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BBRI,False
 2026-10-26,BMRI,claude,agen_berita,valid,1,2,1,1,1,G+N,BMRI,False

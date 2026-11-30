@@ -1,7 +1,7 @@
 """08 - Tabel per kasus untuk pengecekan manual.
 
 Satu baris = satu bank pada satu hari bursa (26 Okt s.d. BATAS_DATA). Isinya: return dan
-kunci jawaban T+1 s.d. T+5 (kosong = "menunggu" bila harganya belum ada), nilai RSI-14 dan
+label T+1 s.d. T+5 (kosong = "menunggu" bila harganya belum ada), nilai RSI-14 dan
 momentum beserta sinyal baseline, serta keputusan keenam kombinasi model x kondisi.
 Tidak memuat berita, harga mentah, maupun narasi agen.
 """
@@ -20,7 +20,7 @@ for t in tanggal_resmi():
             k = inti.kunci_jawaban(harga[b], t, h, hari)
             ada = k["status"] == inti.STATUS_ADA
             r[f"return_T{h}_persen"] = k["perubahan_persen"] if ada else ""
-            r[f"kunci_T{h}"] = k["kunci"] if ada else "menunggu"
+            r[f"label_T{h}"] = k["kunci"] if ada else "menunggu"
         mom = pembanding.momentum(harga[b], t, 5, hari)
         r.update({"rsi_14": nilai_rsi[b], "sinyal_rsi": pembanding.aturan_rsi(nilai_rsi[b]),
                   "momentum_5_hari_persen": mom["persen"], "sinyal_momentum": mom["keputusan"]})
@@ -29,13 +29,13 @@ for t in tanggal_resmi():
                 r[f"{NAMA_MODEL[m]} {KODE[kd]}"] = keputusan(muat_run(t, b, m, kd))
         baris.append(r)
 
-lengkap = sum(1 for r in baris if r["kunci_T5"] != "menunggu")
-print(f"Baris: {len(baris)} kasus ({baris[0]['tanggal']} s.d. {baris[-1]['tanggal']}); kunci T+5 sudah ada: {lengkap},"
+lengkap = sum(1 for r in baris if r["label_T5"] != "menunggu")
+print(f"Baris: {len(baris)} kasus ({baris[0]['tanggal']} s.d. {baris[-1]['tanggal']}); label T+5 sudah ada: {lengkap},"
       f" menunggu: {len(baris) - lengkap}")
 print("Kolom:", ", ".join(baris[0]))
 tulis_csv("tabel_kasus.csv", list(baris[0]), baris)
-print("\nContoh 3 baris pertama (kunci T+5 dan keputusan kondisi A):")
+print("\nContoh 3 baris pertama (label T+5 dan keputusan kondisi A):")
 for r in baris[:3]:
-    print(f"  {r['tanggal']} {r['bank']}: return T+5 {r['return_T5_persen']}% -> {r['kunci_T5']} | "
+    print(f"  {r['tanggal']} {r['bank']}: return T+5 {r['return_T5_persen']}% -> {r['label_T5']} | "
           f"Claude A {r['Claude A']} | DeepSeek A {r['DeepSeek A']}")
-print("\nBerkas: hasil/data/tabel_kasus.csv")
+print("\nFile: hasil/data/tabel_kasus.csv")

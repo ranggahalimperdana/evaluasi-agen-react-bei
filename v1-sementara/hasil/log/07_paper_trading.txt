@@ -1,43 +1,156 @@
 ==============================================================================
-07 - SIMULASI PAPER TRADING Rp1.000.000 (di luar rancangan penelitian)
+07 - SIMULASI PAPER TRADING Rp1.000.000 PER STRATEGI PER BANK (di luar rancangan penelitian)
 ==============================================================================
-Dijalankan          : 2026-11-30 21:07:19 WIB (Python 3.13.18)
+Dijalankan          : 2026-11-30 21:57:59 WIB (Python 3.13.18)
 Commit repo utama   : c12192430a39400e07ce8e53548de480ea0f7f37
-Sidik data masukan  : 9e3a3083613cada20e5893e7cadeb43e0d8fae400f6a927dc8199b552878cdad (722 berkas, hanya dibaca)
-Sidik rumus inti.py          : 8714125b436e1d2903344a94728a45cba9f2621621ee03251de0788291961032
-Sidik rumus pembanding.py    : 695e6e469d4c06642e4ad5273f860285931ddf637bc11c2ae880239e160c3311
-Sidik rumus klaim_numerik.py : 87e74b1885d74e04b77f1a76f4253a50270756006beab7ea37bd5ff387e6422f
+Hash data input     : 9e3a3083613cada20e5893e7cadeb43e0d8fae400f6a927dc8199b552878cdad (722 file, hanya dibaca)
+Hash rumus inti.py           : 8714125b436e1d2903344a94728a45cba9f2621621ee03251de0788291961032
+Hash rumus pembanding.py     : 695e6e469d4c06642e4ad5273f860285931ddf637bc11c2ae880239e160c3311
+Hash rumus klaim_numerik.py  : 87e74b1885d74e04b77f1a76f4253a50270756006beab7ea37bd5ff387e6422f
 Batas data / label  : run s.d. 2026-11-27; label T+5 s.d. 2026-11-20; harga dari snapshot 2026-11-27
 ------------------------------------------------------------------------------
 Sinyal 2026-10-26 s.d. 2026-11-26 (23 hari); transaksi 2026-10-27 s.d. 2026-11-27 (24 hari bursa)
+Modal Rp1,000,000 per strategi per bank; gabungan empat bank = Rp4,000,000 per strategi
 
-Strategi                       Nilai akhir   Return  Transaksi  Waktu pegang    Biaya | Return per bank (BBCA / BBRI / BMRI / BBNI)
-Claude (agen + berita)           1,077,811    7.78%         10           72%    5,155 | +13.9% / +11.9% / +1.4% / +3.9%
-DeepSeek (agen + berita)         1,105,943   10.59%         12           56%    6,340 | +22.0% / +2.2% / +9.6% / +8.5%
-Claude (alur tetap)              1,072,166    7.22%          8           66%    4,185 | +12.2% / +8.0% / +2.9% / +5.8%
-DeepSeek (alur tetap)            1,080,327    8.03%         16           74%    8,210 | +14.7% / +8.0% / +5.5% / +4.0%
-Momentum 5 hari                  1,068,183    6.82%         16           71%    8,034 | +18.0% / +5.6% / +1.4% / +2.2%
-RSI                              1,031,009    3.10%          2           16%    1,079 | +12.4% / +0.0% / +0.0% / +0.0%
-Beli & tahan (selalu BUY)        1,090,110    9.01%          8          100%    4,230 | +21.0% / +8.0% / +3.2% / +3.9%
-(Transaksi dihitung sebagai jumlah beli + jual; nilai akhir sudah dicek dua cara dan sama.)
+SIMULASI 1 - PER HORIZON: BUY di hari T -> beli di harga buka T+1, jual di harga tutup T+h
 
-Varian: HOLD = jual dan keluar
-  Claude (agen + berita)           1,033,842    3.38%
-  DeepSeek (agen + berita)         1,054,058    5.41%
-  Momentum 5 hari                  1,027,385    2.74%
-  Beli & tahan (selalu BUY)        1,090,110    9.01%
+=== Horizon T+1 (eksploratif): nilai akhir Rp1.000.000 per strategi per bank
+Strategi                                          BBCA                  BBRI                  BMRI                  BBNI     Gabungan (modal 4 juta)  Trx Rugi
+Claude A (agen + berita)         Rp1.123.258 (+12.33%)    Rp964.212 (-3.58%)  Rp1.003.292 (+0.33%)    Rp935.985 (-6.40%)        Rp4.026.746 (+0.67%)   36   19
+DeepSeek A (agen + berita)        Rp1.080.638 (+8.06%)    Rp985.939 (-1.41%)  Rp1.012.852 (+1.29%)    Rp989.216 (-1.08%)        Rp4.068.645 (+1.72%)   30   15
+Claude B (agen tanpa berita)      Rp1.062.664 (+6.27%)    Rp995.648 (-0.44%)    Rp988.117 (-1.19%)    Rp978.068 (-2.19%)        Rp4.024.497 (+0.61%)   22   11
+DeepSeek B (agen tanpa berita)    Rp1.039.498 (+3.95%)    Rp995.648 (-0.44%)    Rp981.770 (-1.82%)    Rp999.225 (-0.08%)        Rp4.016.141 (+0.40%)   21   11
+Claude C (alur tetap)             Rp1.078.166 (+7.82%)    Rp999.054 (-0.09%)    Rp983.932 (-1.61%)    Rp990.732 (-0.93%)        Rp4.051.884 (+1.30%)   28   14
+DeepSeek C (alur tetap)           Rp1.025.552 (+2.56%)  Rp1.028.318 (+2.83%)    Rp987.906 (-1.21%)    Rp943.687 (-5.63%)        Rp3.985.463 (-0.36%)   43   22
+RSI                               Rp1.070.321 (+7.03%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)        Rp4.070.321 (+1.76%)    3    1
+Momentum 5 hari                   Rp1.027.496 (+2.75%)  Rp1.027.406 (+2.74%)    Rp962.786 (-3.72%)    Rp944.863 (-5.51%)        Rp3.962.551 (-0.94%)   48   26
+Selalu BUY                        Rp1.042.942 (+4.29%)    Rp962.543 (-3.75%)    Rp940.106 (-5.99%)   Rp898.725 (-10.13%)        Rp3.844.316 (-3.89%)   92   49
+Selalu HOLD                       Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)        Rp4.000.000 (+0.00%)    0    0
 
-Titik terendah (nilai harian) dan transaksi rugi:
-  Claude (agen + berita)       terendah Rp966,865 (-3.31%) pada 2026-11-04; di bawah modal 2026-10-27 s.d. 2026-11-10 (11 hari); transaksi rugi 1 dari 5
+=== Horizon T+2 (eksploratif): nilai akhir Rp1.000.000 per strategi per bank
+Strategi                                          BBCA                  BBRI                  BMRI                  BBNI     Gabungan (modal 4 juta)  Trx Rugi
+Claude A (agen + berita)         Rp1.109.765 (+10.98%)  Rp1.008.540 (+0.85%)  Rp1.008.764 (+0.88%)    Rp963.833 (-3.62%)        Rp4.090.902 (+2.27%)   21   11
+DeepSeek A (agen + berita)       Rp1.213.738 (+21.37%)    Rp994.566 (-0.54%)  Rp1.025.079 (+2.51%)  Rp1.022.041 (+2.20%)        Rp4.255.425 (+6.39%)   19    8
+Claude B (agen tanpa berita)      Rp1.029.649 (+2.96%)  Rp1.013.436 (+1.34%)    Rp994.552 (-0.54%)    Rp999.474 (-0.05%)        Rp4.037.111 (+0.93%)   14    6
+DeepSeek B (agen tanpa berita)   Rp1.122.670 (+12.27%)  Rp1.013.436 (+1.34%)    Rp975.584 (-2.44%)    Rp985.418 (-1.46%)        Rp4.097.107 (+2.43%)   15    8
+Claude C (alur tetap)             Rp1.082.074 (+8.21%)  Rp1.030.564 (+3.06%)    Rp993.126 (-0.69%)    Rp999.474 (-0.05%)        Rp4.105.238 (+2.63%)   18    8
+DeepSeek C (alur tetap)           Rp1.096.033 (+9.60%)    Rp979.474 (-2.05%)  Rp1.002.455 (+0.25%)    Rp978.477 (-2.15%)        Rp4.056.438 (+1.41%)   25   11
+RSI                              Rp1.121.677 (+12.17%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)        Rp4.121.677 (+3.04%)    2    0
+Momentum 5 hari                  Rp1.172.228 (+17.22%)  Rp1.025.900 (+2.59%)    Rp969.440 (-3.06%)    Rp979.248 (-2.08%)        Rp4.146.816 (+3.67%)   29   14
+Selalu BUY                       Rp1.139.378 (+13.94%)  Rp1.019.226 (+1.92%)    Rp981.106 (-1.89%)    Rp968.982 (-3.10%)        Rp4.108.692 (+2.72%)   48   22
+Selalu HOLD                       Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)        Rp4.000.000 (+0.00%)    0    0
+
+=== Horizon T+3 (eksploratif): nilai akhir Rp1.000.000 per strategi per bank
+Strategi                                          BBCA                  BBRI                  BMRI                  BBNI     Gabungan (modal 4 juta)  Trx Rugi
+Claude A (agen + berita)         Rp1.125.636 (+12.56%)  Rp1.022.149 (+2.21%)  Rp1.006.388 (+0.64%)    Rp966.395 (-3.36%)        Rp4.120.568 (+3.01%)   18    6
+DeepSeek A (agen + berita)       Rp1.142.325 (+14.23%)  Rp1.004.413 (+0.44%)  Rp1.065.605 (+6.56%)  Rp1.050.043 (+5.00%)        Rp4.262.386 (+6.56%)   17    7
+Claude B (agen tanpa berita)      Rp1.033.945 (+3.39%)  Rp1.004.413 (+0.44%)  Rp1.020.139 (+2.01%)  Rp1.036.153 (+3.62%)        Rp4.094.649 (+2.37%)   11    5
+DeepSeek B (agen tanpa berita)   Rp1.109.811 (+10.98%)  Rp1.004.413 (+0.44%)  Rp1.021.377 (+2.14%)  Rp1.015.429 (+1.54%)        Rp4.151.029 (+3.78%)   12    6
+Claude C (alur tetap)             Rp1.071.785 (+7.18%)    Rp982.912 (-1.71%)  Rp1.021.377 (+2.14%)  Rp1.036.153 (+3.62%)        Rp4.112.226 (+2.81%)   15    6
+DeepSeek C (alur tetap)          Rp1.155.761 (+15.58%)    Rp985.524 (-1.45%)  Rp1.063.787 (+6.38%)    Rp979.350 (-2.06%)        Rp4.184.422 (+4.61%)   20    8
+RSI                               Rp1.065.815 (+6.58%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)        Rp4.065.815 (+1.65%)    2    1
+Momentum 5 hari                  Rp1.139.937 (+13.99%)  Rp1.041.554 (+4.16%)    Rp971.154 (-2.88%)    Rp987.611 (-1.24%)        Rp4.140.255 (+3.51%)   19    8
+Selalu BUY                       Rp1.123.830 (+12.38%)  Rp1.043.530 (+4.35%)  Rp1.010.662 (+1.07%)  Rp1.006.082 (+0.61%)        Rp4.184.104 (+4.60%)   28   13
+Selalu HOLD                       Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)        Rp4.000.000 (+0.00%)    0    0
+
+=== Horizon T+4 (eksploratif): nilai akhir Rp1.000.000 per strategi per bank
+Strategi                                          BBCA                  BBRI                  BMRI                  BBNI     Gabungan (modal 4 juta)  Trx Rugi
+Claude A (agen + berita)         Rp1.099.974 (+10.00%)  Rp1.016.187 (+1.62%)    Rp980.074 (-1.99%)    Rp997.077 (-0.29%)        Rp4.093.312 (+2.33%)   13    6
+DeepSeek A (agen + berita)       Rp1.243.034 (+24.30%)    Rp998.555 (-0.14%)  Rp1.078.179 (+7.82%)  Rp1.009.304 (+0.93%)        Rp4.329.072 (+8.23%)   13    3
+Claude B (agen tanpa berita)      Rp1.038.353 (+3.84%)  Rp1.014.946 (+1.49%)    Rp993.452 (-0.65%)  Rp1.043.289 (+4.33%)        Rp4.090.040 (+2.25%)    8    3
+DeepSeek B (agen tanpa berita)   Rp1.125.766 (+12.58%)  Rp1.014.946 (+1.49%)  Rp1.027.947 (+2.79%)  Rp1.009.304 (+0.93%)        Rp4.177.964 (+4.45%)   10    2
+Claude C (alur tetap)            Rp1.129.751 (+12.98%)    Rp989.685 (-1.03%)  Rp1.027.947 (+2.79%)  Rp1.043.289 (+4.33%)        Rp4.190.672 (+4.77%)   11    3
+DeepSeek C (alur tetap)          Rp1.199.839 (+19.98%)  Rp1.010.295 (+1.03%)  Rp1.065.161 (+6.52%)    Rp964.597 (-3.54%)        Rp4.239.892 (+6.00%)   17    6
+RSI                              Rp1.100.273 (+10.03%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)        Rp4.100.273 (+2.51%)    2    0
+Momentum 5 hari                  Rp1.100.410 (+10.04%)  Rp1.045.403 (+4.54%)    Rp980.074 (-1.99%)  Rp1.010.060 (+1.01%)        Rp4.135.948 (+3.40%)   14    6
+Selalu BUY                       Rp1.156.740 (+15.67%)  Rp1.041.230 (+4.12%)    Rp999.371 (-0.06%)  Rp1.004.355 (+0.44%)        Rp4.201.695 (+5.04%)   24   10
+Selalu HOLD                       Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)        Rp4.000.000 (+0.00%)    0    0
+
+=== Horizon T+5 (utama): nilai akhir Rp1.000.000 per strategi per bank
+Strategi                                          BBCA                  BBRI                  BMRI                  BBNI     Gabungan (modal 4 juta)  Trx Rugi
+Claude A (agen + berita)         Rp1.232.905 (+23.29%)  Rp1.050.964 (+5.10%)    Rp994.814 (-0.52%)    Rp978.205 (-2.18%)        Rp4.256.888 (+6.42%)   12    3
+DeepSeek A (agen + berita)       Rp1.156.724 (+15.67%)  Rp1.018.284 (+1.83%) Rp1.106.886 (+10.69%)  Rp1.028.865 (+2.89%)        Rp4.310.758 (+7.77%)   11    1
+Claude B (agen tanpa berita)      Rp1.075.499 (+7.55%)  Rp1.024.897 (+2.49%)    Rp990.898 (-0.91%)  Rp1.032.876 (+3.29%)        Rp4.124.170 (+3.10%)    6    2
+DeepSeek B (agen tanpa berita)   Rp1.100.650 (+10.06%)  Rp1.024.897 (+2.49%)  Rp1.022.761 (+2.28%)  Rp1.028.865 (+2.89%)        Rp4.177.172 (+4.43%)    9    1
+Claude C (alur tetap)             Rp1.080.519 (+8.05%)  Rp1.000.032 (+0.00%)  Rp1.022.761 (+2.28%)  Rp1.032.876 (+3.29%)        Rp4.136.189 (+3.40%)    9    2
+DeepSeek C (alur tetap)          Rp1.176.667 (+17.67%)  Rp1.056.299 (+5.63%)  Rp1.034.696 (+3.47%)    Rp974.406 (-2.56%)        Rp4.242.068 (+6.05%)   12    5
+RSI                               Rp1.095.108 (+9.51%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)        Rp4.095.108 (+2.38%)    2    0
+Momentum 5 hari                  Rp1.175.240 (+17.52%)  Rp1.056.299 (+5.63%)    Rp994.814 (-0.52%)  Rp1.018.169 (+1.82%)        Rp4.244.522 (+6.11%)   14    5
+Selalu BUY                       Rp1.119.871 (+11.99%)  Rp1.045.234 (+4.52%)    Rp978.828 (-2.12%)    Rp991.906 (-0.81%)        Rp4.135.839 (+3.40%)   16    8
+Selalu HOLD                       Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)        Rp4.000.000 (+0.00%)    0    0
+
+(Setiap nilai akhir sudah dihitung dua cara, simulasi harian dan daftar transaksi, dan hasilnya sama.)
+Jumlah transaksi simulasi 1 (semua horizon dan strategi): 859
+
+Ringkasan return gabungan empat bank (modal Rp4 juta) per horizon:
+Strategi                               T+1       T+2       T+3       T+4       T+5
+Claude A (agen + berita)            +0.67%    +2.27%    +3.01%    +2.33%    +6.42%
+DeepSeek A (agen + berita)          +1.72%    +6.39%    +6.56%    +8.23%    +7.77%
+Claude B (agen tanpa berita)        +0.61%    +0.93%    +2.37%    +2.25%    +3.10%
+DeepSeek B (agen tanpa berita)      +0.40%    +2.43%    +3.78%    +4.45%    +4.43%
+Claude C (alur tetap)               +1.30%    +2.63%    +2.81%    +4.77%    +3.40%
+DeepSeek C (alur tetap)             -0.36%    +1.41%    +4.61%    +6.00%    +6.05%
+RSI                                 +1.76%    +3.04%    +1.65%    +2.51%    +2.38%
+Momentum 5 hari                     -0.94%    +3.67%    +3.51%    +3.40%    +6.11%
+Selalu BUY                          -3.89%    +2.72%    +4.60%    +5.04%    +3.40%
+Selalu HOLD                         +0.00%    +0.00%    +0.00%    +0.00%    +0.00%
+
+Contoh hitungan satu transaksi (horizon T+5, DeepSeek A, BBCA, transaksi pertama):
+  sinyal 2026-10-26; beli 2026-10-27 @ 4940 (harga buka); jual 2026-11-02 @ 4980 (harga tutup)
+  (4980 x 0,9975) / (4940 x 1,0015) = 1.0041 -> Rp1.000.000 menjadi Rp1.004.071
+
+
+SIMULASI 2 - IKUT SINYAL: BUY = beli, SELL = jual, HOLD = tidak berbuat apa-apa
+Nilai akhir Rp1.000.000 per strategi per bank (return dalam kurung):
+Strategi                                          BBCA                  BBRI                  BMRI                  BBNI     Gabungan (modal 4 juta)  Trx Rugi
+Claude A (agen + berita)         Rp1.138.997 (+13.90%) Rp1.118.702 (+11.87%)  Rp1.014.359 (+1.44%)  Rp1.039.185 (+3.92%)        Rp4.311.244 (+7.78%)    5    1
+DeepSeek A (agen + berita)       Rp1.219.829 (+21.98%)  Rp1.022.303 (+2.23%)  Rp1.096.163 (+9.62%)  Rp1.085.476 (+8.55%)       Rp4.423.772 (+10.59%)    6    1
+Claude B (agen tanpa berita)     Rp1.122.260 (+12.23%)  Rp1.005.867 (+0.59%)  Rp1.006.221 (+0.62%)  Rp1.057.524 (+5.75%)        Rp4.191.873 (+4.80%)    4    0
+DeepSeek B (agen tanpa berita)   Rp1.242.052 (+24.21%)  Rp1.022.303 (+2.23%)  Rp1.008.808 (+0.88%)  Rp1.088.517 (+8.85%)        Rp4.361.681 (+9.04%)    6    0
+Claude C (alur tetap)            Rp1.122.260 (+12.23%)  Rp1.079.587 (+7.96%)  Rp1.029.292 (+2.93%)  Rp1.057.524 (+5.75%)        Rp4.288.663 (+7.22%)    4    0
+DeepSeek C (alur tetap)          Rp1.146.509 (+14.65%)  Rp1.079.587 (+7.96%)  Rp1.054.910 (+5.49%)  Rp1.040.301 (+4.03%)        Rp4.321.306 (+8.03%)    8    2
+RSI                              Rp1.124.035 (+12.40%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)        Rp4.124.035 (+3.10%)    1    0
+Momentum 5 hari                  Rp1.179.715 (+17.97%)  Rp1.056.411 (+5.64%)  Rp1.014.155 (+1.42%)  Rp1.022.451 (+2.25%)        Rp4.272.732 (+6.82%)    8    4
+Selalu BUY                       Rp1.209.724 (+20.97%)  Rp1.079.587 (+7.96%)  Rp1.031.944 (+3.19%)  Rp1.039.185 (+3.92%)        Rp4.360.441 (+9.01%)    4    0
+Selalu HOLD                       Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)  Rp1.000.000 (+0.00%)        Rp4.000.000 (+0.00%)    0    0
+(Setiap nilai akhir sudah dihitung dua cara, simulasi harian dan daftar transaksi, dan hasilnya sama.)
+
+Varian: HOLD = jual dan keluar (gabungan empat bank, modal 4 juta)
+  Claude A (agen + berita)         Rp4.135.369 (+3.38%)
+  DeepSeek A (agen + berita)       Rp4.216.231 (+5.41%)
+  Claude B (agen tanpa berita)     Rp4.075.127 (+1.88%)
+  DeepSeek B (agen tanpa berita)   Rp4.076.562 (+1.91%)
+  Claude C (alur tetap)            Rp4.157.032 (+3.93%)
+  DeepSeek C (alur tetap)          Rp4.168.937 (+4.22%)
+  RSI                              Rp4.105.262 (+2.63%)
+  Momentum 5 hari                  Rp4.109.540 (+2.74%)
+  Selalu BUY                       Rp4.360.441 (+9.01%)
+  Selalu HOLD                      Rp4.000.000 (+0.00%)
+
+Titik terendah nilai harian gabungan empat bank (modal 4 juta) dan transaksi rugi:
+  Claude A (agen + berita)         terendah Rp3.867.459 (-3.31%) pada 2026-11-04; 11 hari di bawah modal; transaksi rugi 1 dari 5
       rugi: BMRI beli 2026-10-27 @ 3880 -> jual 2026-11-02 @ 3720 = -4.51%
-  DeepSeek (agen + berita)     terendah Rp996,985 (-0.30%) pada 2026-10-27; di bawah modal 2026-10-27 s.d. 2026-11-03 (5 hari); transaksi rugi 1 dari 6
+  DeepSeek A (agen + berita)       terendah Rp3.987.941 (-0.30%) pada 2026-10-27; 5 hari di bawah modal; transaksi rugi 1 dari 6
       rugi: BBCA beli 2026-10-27 @ 4940 -> jual 2026-10-30 @ 4900 = -1.21%
-  Beli & tahan (selalu BUY)    terendah Rp936,231 (-6.38%) pada 2026-11-03; di bawah modal 2026-10-27 s.d. 2026-11-10 (10 hari); transaksi rugi 0 dari 4
+  Claude B (agen tanpa berita)     terendah Rp3.987.218 (-0.32%) pada 2026-11-11; 2 hari di bawah modal; transaksi rugi 0 dari 4
+  DeepSeek B (agen tanpa berita)   terendah Rp3.987.941 (-0.30%) pada 2026-10-27; 1 hari di bawah modal; transaksi rugi 0 dari 6
+  Claude C (alur tetap)            terendah Rp3.926.355 (-1.84%) pada 2026-11-03; 10 hari di bawah modal; transaksi rugi 0 dari 4
+  DeepSeek C (alur tetap)          terendah Rp3.870.002 (-3.25%) pada 2026-11-03; 11 hari di bawah modal; transaksi rugi 2 dari 8
+      rugi: BBCA beli 2026-10-27 @ 4940 -> jual 2026-10-30 @ 4900 = -1.21%
+      rugi: BBNI beli 2026-10-27 @ 3460 -> jual 2026-11-03 @ 3320 = -4.43%
+  RSI                              terendah Rp3.975.844 (-0.60%) pada 2026-11-03; 4 hari di bawah modal; transaksi rugi 0 dari 1
+  Momentum 5 hari                  terendah Rp3.855.006 (-3.62%) pada 2026-10-30; 12 hari di bawah modal; transaksi rugi 4 dari 8
+      rugi: BBCA beli 2026-10-27 @ 4940 -> jual 2026-10-28 @ 4920 = -0.80%
+      rugi: BBRI beli 2026-10-27 @ 2860 -> jual 2026-10-30 @ 2800 = -2.49%
+      rugi: BMRI beli 2026-10-27 @ 3880 -> jual 2026-10-30 @ 3710 = -4.76%
+      rugi: BBNI beli 2026-10-27 @ 3460 -> jual 2026-10-30 @ 3250 = -6.44%
+  Selalu BUY                       terendah Rp3.744.923 (-6.38%) pada 2026-11-03; 10 hari di bawah modal; transaksi rugi 0 dari 4
+  Selalu HOLD                      terendah Rp4.000.000 (+0.00%) pada 2026-10-26; 0 hari di bawah modal; transaksi rugi 0 dari 0
 
-Contoh hitungan manual: DeepSeek (agen + berita), BBCA, modal Rp250.000
+Contoh hitungan manual: DeepSeek A (agen + berita), BBCA, modal Rp1.000.000
   beli 2026-10-27 @ 4940 -> jual 2026-10-30 @ 4900: (4900 x 0,9975) / (4940 x 1,0015) = 0.9879
   beli 2026-11-04 @ 4840 -> jual 2026-11-27 (tutup) @ 6000: (6000 x 0,9975) / (4840 x 1,0015) = 1.2347
-  Rp250.000 x 1.2198 = Rp304,957 (+22.0%)
+  Rp1.000.000 x 1.2198 = Rp1.219.829 (+21.98%)
 
 Pergerakan harga tutup (% dari 26 Okt): terendah dan akhir
   BBCA: terendah -2.02% pada 2026-11-03; 27 Nov +21.46%
@@ -45,4 +158,10 @@ Pergerakan harga tutup (% dari 26 Okt): terendah dan akhir
   BMRI: terendah -8.18% pada 2026-11-03; 27 Nov +2.81%
   BBNI: terendah -8.65% pada 2026-11-04; 27 Nov +4.03%
 
-Berkas: hasil/data/paper_trading_*.csv, hasil/data/pergerakan_harga_bank.csv
+Harga per lot (100 lembar) tertinggi saat beli, untuk cek apakah Rp1 juta cukup membeli satu lot:
+  BBCA: harga buka tertinggi 5,925 -> satu lot Rp593.389
+  BBRI: harga buka tertinggi 3,110 -> satu lot Rp311.466
+  BMRI: harga buka tertinggi 4,010 -> satu lot Rp401.602
+  BBNI: harga buka tertinggi 3,640 -> satu lot Rp364.546
+
+File: hasil/data/paper_trading_*.csv, hasil/data/pergerakan_harga_bank.csv

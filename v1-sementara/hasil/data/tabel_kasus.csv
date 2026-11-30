@@ -1,4 +1,4 @@
-tanggal,bank,return_T1_persen,kunci_T1,return_T2_persen,kunci_T2,return_T3_persen,kunci_T3,return_T4_persen,kunci_T4,return_T5_persen,kunci_T5,rsi_14,sinyal_rsi,momentum_5_hari_persen,sinyal_momentum,Claude A,Claude B,Claude C,DeepSeek A,DeepSeek B,DeepSeek C
+tanggal,bank,return_T1_persen,label_T1,return_T2_persen,label_T2,return_T3_persen,label_T3,return_T4_persen,label_T4,return_T5_persen,label_T5,rsi_14,sinyal_rsi,momentum_5_hari_persen,sinyal_momentum,Claude A,Claude B,Claude C,DeepSeek A,DeepSeek B,DeepSeek C
 2026-10-26,BBCA,-0.8097,HOLD,6.7814,BUY,0.0,HOLD,0.8097,HOLD,0.8097,HOLD,26.98,BUY,2.4896,BUY,HOLD,HOLD,HOLD,BUY,BUY,BUY
 2026-10-26,BBRI,-0.3436,HOLD,0.3436,HOLD,-3.4364,SELL,-3.7801,SELL,-3.0928,SELL,41.67,HOLD,14.5669,BUY,HOLD,HOLD,BUY,HOLD,HOLD,BUY
 2026-10-26,BMRI,-1.023,HOLD,-1.7903,HOLD,-4.8593,SELL,-4.8593,SELL,-5.3708,SELL,43.26,HOLD,16.369,BUY,BUY,HOLD,HOLD,TIDAK VALID,HOLD,HOLD

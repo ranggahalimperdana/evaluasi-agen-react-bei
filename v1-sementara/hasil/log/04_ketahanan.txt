@@ -1,23 +1,112 @@
 ==============================================================================
-04 - KETAHANAN: PROFIL HORIZON DAN UJI KEPEKAAN AMBANG
+04 - KETAHANAN: KINERJA PER HORIZON T+1 S.D. T+5 DAN UJI KEPEKAAN AMBANG
 ==============================================================================
-Dijalankan          : 2026-11-30 21:07:19 WIB (Python 3.13.18)
+Dijalankan          : 2026-11-30 21:57:58 WIB (Python 3.13.18)
 Commit repo utama   : c12192430a39400e07ce8e53548de480ea0f7f37
-Sidik data masukan  : 9e3a3083613cada20e5893e7cadeb43e0d8fae400f6a927dc8199b552878cdad (722 berkas, hanya dibaca)
-Sidik rumus inti.py          : 8714125b436e1d2903344a94728a45cba9f2621621ee03251de0788291961032
-Sidik rumus pembanding.py    : 695e6e469d4c06642e4ad5273f860285931ddf637bc11c2ae880239e160c3311
-Sidik rumus klaim_numerik.py : 87e74b1885d74e04b77f1a76f4253a50270756006beab7ea37bd5ff387e6422f
+Hash data input     : 9e3a3083613cada20e5893e7cadeb43e0d8fae400f6a927dc8199b552878cdad (722 file, hanya dibaca)
+Hash rumus inti.py           : 8714125b436e1d2903344a94728a45cba9f2621621ee03251de0788291961032
+Hash rumus pembanding.py     : 695e6e469d4c06642e4ad5273f860285931ddf637bc11c2ae880239e160c3311
+Hash rumus klaim_numerik.py  : 87e74b1885d74e04b77f1a76f4253a50270756006beab7ea37bd5ff387e6422f
 Batas data / label  : run s.d. 2026-11-27; label T+5 s.d. 2026-11-20; harga dari snapshot 2026-11-27
 ------------------------------------------------------------------------------
-Kasus: 76 (2026-10-26 s.d. 2026-11-20)
+Kasus: 76 (2026-10-26 s.d. 2026-11-20), sama di setiap horizon
 
-Macro-F1 per horizon (ambang 2%); kolom pertama = sebaran kunci BUY/HOLD/SELL
-                        Claude A        Claude B        Claude C      DeepSeek A      DeepSeek B      DeepSeek C             RSI Momentum 5 hari      Selalu BUY     Selalu HOLD
-T+1  13/ 54/  9           0.329           0.288           0.229           0.313           0.339           0.241           0.305           0.230           0.097           0.277
-T+2  26/ 35/ 15           0.377           0.359           0.276           0.282           0.340           0.316           0.293           0.366           0.170           0.210
-T+3  32/ 27/ 17           0.358           0.254           0.239           0.293           0.344           0.357           0.177           0.353           0.198           0.175
-T+4  34/ 27/ 15           0.285           0.287           0.260           0.250           0.270           0.312           0.176           0.283           0.206           0.175
-T+5  38/ 26/ 12           0.203           0.207           0.166           0.199           0.194           0.250           0.169           0.233           0.222           0.170
+=== Horizon T+1 (eksploratif): distribusi label BUY 13, HOLD 54, SELL 9
+Agen / baseline     Benar  Akurasi  Macro-F1  Rec BUY  Rec HOLD  Rec SELL
+Claude A               29    0.382     0.329     0.38      0.41      0.22
+Claude B               34    0.447     0.288     0.15      0.57      0.11
+Claude C               30    0.395     0.229     0.23      0.50      0.00
+DeepSeek A             32    0.421     0.313     0.38      0.48      0.11
+DeepSeek B             31    0.408     0.339     0.15      0.46      0.44
+DeepSeek C             23    0.303     0.241     0.38      0.31      0.11
+RSI                    50    0.658     0.305     0.08      0.91      0.00
+Momentum 5 hari        18    0.237     0.230     0.46      0.17      0.33
+Selalu BUY             13    0.171     0.097     1.00      0.00      0.00
+Selalu HOLD            54    0.711     0.277     0.00      1.00      0.00
+Perbandingan berpasangan (selisih = kiri - kanan; deskriptif, tanpa uji):
+  H1   Claude A vs DeepSeek A : selisih akurasi -0.039, selisih Macro-F1 +0.016; hanya kiri benar 8, hanya kanan benar 11; keputusan sama 54/76
+  H2   Claude A vs Claude B   : selisih akurasi -0.066, selisih Macro-F1 +0.041; hanya kiri benar 8, hanya kanan benar 13; keputusan sama 53/76
+  H3   DeepSeek A vs DeepSeek B : selisih akurasi +0.013, selisih Macro-F1 -0.026; hanya kiri benar 13, hanya kanan benar 12; keputusan sama 49/76
+  RQ3  Claude A vs Claude C   : selisih akurasi -0.013, selisih Macro-F1 +0.101; hanya kiri benar 7, hanya kanan benar 8; keputusan sama 58/76
+  RQ3  DeepSeek A vs DeepSeek C : selisih akurasi +0.118, selisih Macro-F1 +0.072; hanya kiri benar 16, hanya kanan benar 7; keputusan sama 48/76
+
+=== Horizon T+2 (eksploratif): distribusi label BUY 26, HOLD 35, SELL 15
+Agen / baseline     Benar  Akurasi  Macro-F1  Rec BUY  Rec HOLD  Rec SELL
+Claude A               30    0.395     0.377     0.54      0.37      0.20
+Claude B               30    0.395     0.359     0.27      0.57      0.20
+Claude C               25    0.329     0.276     0.35      0.43      0.07
+DeepSeek A             25    0.329     0.282     0.42      0.37      0.07
+DeepSeek B             25    0.329     0.340     0.19      0.40      0.40
+DeepSeek C             25    0.329     0.316     0.46      0.29      0.20
+RSI                    36    0.474     0.293     0.08      0.94      0.07
+Momentum 5 hari        29    0.382     0.366     0.62      0.20      0.40
+Selalu BUY             26    0.342     0.170     1.00      0.00      0.00
+Selalu HOLD            35    0.461     0.210     0.00      1.00      0.00
+Perbandingan berpasangan (selisih = kiri - kanan; deskriptif, tanpa uji):
+  H1   Claude A vs DeepSeek A : selisih akurasi +0.066, selisih Macro-F1 +0.094; hanya kiri benar 11, hanya kanan benar 6; keputusan sama 54/76
+  H2   Claude A vs Claude B   : selisih akurasi +0.000, selisih Macro-F1 +0.017; hanya kiri benar 10, hanya kanan benar 10; keputusan sama 53/76
+  H3   DeepSeek A vs DeepSeek B : selisih akurasi +0.000, selisih Macro-F1 -0.058; hanya kiri benar 11, hanya kanan benar 11; keputusan sama 49/76
+  RQ3  Claude A vs Claude C   : selisih akurasi +0.066, selisih Macro-F1 +0.101; hanya kiri benar 10, hanya kanan benar 5; keputusan sama 58/76
+  RQ3  DeepSeek A vs DeepSeek C : selisih akurasi +0.000, selisih Macro-F1 -0.034; hanya kiri benar 10, hanya kanan benar 10; keputusan sama 48/76
+
+=== Horizon T+3 (eksploratif): distribusi label BUY 32, HOLD 27, SELL 17
+Agen / baseline     Benar  Akurasi  Macro-F1  Rec BUY  Rec HOLD  Rec SELL
+Claude A               29    0.382     0.358     0.47      0.41      0.18
+Claude B               21    0.276     0.254     0.22      0.44      0.12
+Claude C               21    0.276     0.239     0.31      0.37      0.06
+DeepSeek A             24    0.316     0.293     0.38      0.37      0.12
+DeepSeek B             25    0.329     0.344     0.22      0.44      0.35
+DeepSeek C             28    0.368     0.357     0.47      0.33      0.24
+RSI                    24    0.316     0.177     0.03      0.85      0.00
+Momentum 5 hari        28    0.368     0.353     0.50      0.15      0.47
+Selalu BUY             32    0.421     0.198     1.00      0.00      0.00
+Selalu HOLD            27    0.355     0.175     0.00      1.00      0.00
+Perbandingan berpasangan (selisih = kiri - kanan; deskriptif, tanpa uji):
+  H1   Claude A vs DeepSeek A : selisih akurasi +0.066, selisih Macro-F1 +0.066; hanya kiri benar 11, hanya kanan benar 6; keputusan sama 54/76
+  H2   Claude A vs Claude B   : selisih akurasi +0.105, selisih Macro-F1 +0.105; hanya kiri benar 12, hanya kanan benar 4; keputusan sama 53/76
+  H3   DeepSeek A vs DeepSeek B : selisih akurasi -0.013, selisih Macro-F1 -0.051; hanya kiri benar 9, hanya kanan benar 10; keputusan sama 49/76
+  RQ3  Claude A vs Claude C   : selisih akurasi +0.105, selisih Macro-F1 +0.119; hanya kiri benar 9, hanya kanan benar 1; keputusan sama 58/76
+  RQ3  DeepSeek A vs DeepSeek C : selisih akurasi -0.053, selisih Macro-F1 -0.064; hanya kiri benar 6, hanya kanan benar 10; keputusan sama 48/76
+
+=== Horizon T+4 (eksploratif): distribusi label BUY 34, HOLD 27, SELL 15
+Agen / baseline     Benar  Akurasi  Macro-F1  Rec BUY  Rec HOLD  Rec SELL
+Claude A               26    0.342     0.285     0.47      0.33      0.07
+Claude B               24    0.316     0.287     0.24      0.52      0.13
+Claude C               23    0.303     0.260     0.32      0.41      0.07
+DeepSeek A             22    0.289     0.250     0.35      0.33      0.07
+DeepSeek B             20    0.263     0.270     0.18      0.37      0.27
+DeepSeek C             25    0.329     0.312     0.41      0.30      0.20
+RSI                    24    0.316     0.176     0.03      0.85      0.00
+Momentum 5 hari        24    0.316     0.283     0.47      0.11      0.33
+Selalu BUY             34    0.447     0.206     1.00      0.00      0.00
+Selalu HOLD            27    0.355     0.175     0.00      1.00      0.00
+Perbandingan berpasangan (selisih = kiri - kanan; deskriptif, tanpa uji):
+  H1   Claude A vs DeepSeek A : selisih akurasi +0.053, selisih Macro-F1 +0.034; hanya kiri benar 10, hanya kanan benar 6; keputusan sama 54/76
+  H2   Claude A vs Claude B   : selisih akurasi +0.026, selisih Macro-F1 -0.002; hanya kiri benar 9, hanya kanan benar 7; keputusan sama 53/76
+  H3   DeepSeek A vs DeepSeek B : selisih akurasi +0.026, selisih Macro-F1 -0.020; hanya kiri benar 10, hanya kanan benar 8; keputusan sama 49/76
+  RQ3  Claude A vs Claude C   : selisih akurasi +0.039, selisih Macro-F1 +0.024; hanya kiri benar 7, hanya kanan benar 4; keputusan sama 58/76
+  RQ3  DeepSeek A vs DeepSeek C : selisih akurasi -0.039, selisih Macro-F1 -0.062; hanya kiri benar 6, hanya kanan benar 9; keputusan sama 48/76
+
+=== Horizon T+5 (utama): distribusi label BUY 38, HOLD 26, SELL 12
+Agen / baseline     Benar  Akurasi  Macro-F1  Rec BUY  Rec HOLD  Rec SELL
+Claude A               21    0.276     0.203     0.39      0.23      0.00
+Claude B               18    0.237     0.207     0.18      0.38      0.08
+Claude C               17    0.224     0.166     0.26      0.27      0.00
+DeepSeek A             20    0.263     0.199     0.32      0.31      0.00
+DeepSeek B             15    0.197     0.194     0.16      0.27      0.17
+DeepSeek C             21    0.276     0.250     0.37      0.19      0.17
+RSI                    23    0.303     0.169     0.03      0.85      0.00
+Momentum 5 hari        22    0.289     0.233     0.45      0.12      0.17
+Selalu BUY             38    0.500     0.222     1.00      0.00      0.00
+Selalu HOLD            26    0.342     0.170     0.00      1.00      0.00
+Perbandingan berpasangan (selisih = kiri - kanan; deskriptif, tanpa uji):
+  H1   Claude A vs DeepSeek A : selisih akurasi +0.013, selisih Macro-F1 +0.004; hanya kiri benar 8, hanya kanan benar 7; keputusan sama 54/76
+  H2   Claude A vs Claude B   : selisih akurasi +0.039, selisih Macro-F1 -0.005; hanya kiri benar 9, hanya kanan benar 6; keputusan sama 53/76
+  H3   DeepSeek A vs DeepSeek B : selisih akurasi +0.066, selisih Macro-F1 +0.005; hanya kiri benar 12, hanya kanan benar 7; keputusan sama 49/76
+  RQ3  Claude A vs Claude C   : selisih akurasi +0.053, selisih Macro-F1 +0.037; hanya kiri benar 7, hanya kanan benar 3; keputusan sama 58/76
+  RQ3  DeepSeek A vs DeepSeek C : selisih akurasi -0.013, selisih Macro-F1 -0.051; hanya kiri benar 7, hanya kanan benar 8; keputusan sama 48/76
+
+Hasil T+5 di atas sama dengan hasil skrip 01: ya
 
 Macro-F1 per ambang label (horizon T+5; momentum tidak diikutkan)
                         Claude A        Claude B        Claude C      DeepSeek A      DeepSeek B      DeepSeek C             RSI      Selalu BUY     Selalu HOLD
@@ -27,5 +116,6 @@ Macro-F1 per ambang label (horizon T+5; momentum tidak diikutkan)
 ±2.5%  34/ 30/ 12           0.228           0.221           0.184           0.210           0.203           0.278           0.191           0.206           0.189
 ±3.0%  33/ 32/ 11           0.247           0.239           0.201           0.228           0.223           0.243           0.202           0.202           0.198
 
-Selisih Macro-F1 Claude A dan DeepSeek A di semua ambang: paling besar 0.019
-Berkas: hasil/data/ketahanan_horizon.csv, hasil/data/ketahanan_ambang.csv
+Selisih Macro-F1 Claude A dan DeepSeek A: paling besar 0.019 di semua ambang, 0.094 di semua horizon
+File: hasil/data/ketahanan_horizon.csv, kinerja_per_horizon.csv, perbandingan_per_horizon.csv,
+      confusion_matrix_per_horizon.csv, ketahanan_ambang.csv

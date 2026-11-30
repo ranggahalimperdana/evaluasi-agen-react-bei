@@ -1,29 +1,42 @@
-"""07 - Simulasi paper trading Rp1.000.000 (DI LUAR rancangan penelitian).
+"""07 - Simulasi paper trading Rp1.000.000 per strategi per bank (DI LUAR rancangan penelitian).
 
 Penelitian ini tidak mengukur kinerja portofolio (pra-proposal Revisi 10). Simulasi ini hanya
-gambaran tambahan dan bukan saran investasi.
+informasi tambahan dan bukan saran investasi.
 
-Aturan:
-- Modal Rp1.000.000 per strategi, dibagi rata ke 4 bank (Rp250.000 per bank). Saham boleh pecahan.
-- Sinyal hari T (dibuat setelah pasar tutup) dieksekusi di harga pembukaan hari bursa berikutnya.
-- BUY = beli kalau belum pegang; SELL = jual kalau pegang (tanpa short selling);
-  HOLD, jawaban tidak valid, atau hari tanpa sinyal (6 Nov) = tidak berbuat apa-apa.
-- Biaya beli 0,15% dan jual 0,25%. Semua posisi dijual di harga penutupan 27 Nov.
-- Nilai harian = nilai kalau semua saham dijual di harga tutup hari itu (sudah dipotong biaya jual).
-Varian: HOLD = jual dan keluar.
+Aturan umum:
+- Modal Rp1.000.000 untuk SETIAP strategi di SETIAP bank; tiap bank dihitung terpisah.
+  Gabungan empat bank = modal Rp4.000.000 per strategi. Saham dianggap bisa dibeli pecahan.
+- Sinyal hari T dibuat setelah pasar tutup, jadi pembelian paling cepat di harga buka hari bursa berikutnya.
+- Tanpa short selling. Biaya beli 0,15% dan jual 0,25%. Transaksi berjalan 27 Okt s.d. 27 Nov 2026.
+- Nilai harian = nilai bila semua saham dijual di harga tutup hari itu (sudah dipotong biaya jual).
+
+Simulasi 1, per horizon h = 1 s.d. 5 (T+5 utama, sesuai label penelitian):
+- BUY di hari T saat tidak memegang saham = beli di harga buka T+1, jual di harga tutup T+h.
+- Sinyal yang muncul saat masih memegang saham tidak dipakai. Sinyal di hari jual boleh dipakai lagi.
+- SELL, HOLD, jawaban tidak valid, dan hari tanpa sinyal (6 Nov) = tidak membeli.
+- BUY yang hari jualnya (T+h) jatuh setelah 27 Nov tidak dipakai.
+
+Simulasi 2, ikut sinyal:
+- BUY = beli kalau belum memegang; SELL = jual kalau memegang; HOLD, jawaban tidak valid, atau hari tanpa
+  sinyal = tidak berbuat apa-apa. Beli dan jual di harga buka hari berikutnya. Posisi yang masih ada dijual di
+  harga tutup 27 Nov. Varian: HOLD = jual dan keluar.
 """
 
-from _umum import BANK, kepala, keputusan, muat_run, pembanding, bar_harga, hari_bursa, rsi, tanggal_resmi, \
-    tulis_csv
+from _umum import (BANK, KODE, NAMA_MODEL, bar_harga, harga_tutup, hari_bursa, inti, kepala, keputusan, muat_run,
+                   pembanding, rsi, tanggal_resmi, tulis_csv)
 
-kepala("07 - SIMULASI PAPER TRADING Rp1.000.000 (di luar rancangan penelitian)")
-MODAL, BELI, JUAL = 1_000_000, 0.0015, 0.0025
+kepala("07 - SIMULASI PAPER TRADING Rp1.000.000 PER STRATEGI PER BANK (di luar rancangan penelitian)")
+MODAL, BELI, JUAL = 1_000_000, 0.0015, 0.0025          # MODAL = modal per strategi per bank
+AWAL, AKHIR, HORIZON = "2026-10-26", "2026-11-27", (1, 2, 3, 4, 5)
 bar, hari = bar_harga(), hari_bursa()
 tutup = {b: {t: x["Close"] for t, x in bar[b].items()} for b in BANK}
-SINYAL = [t for t in tanggal_resmi() if t < "2026-11-27"]      # eksekusi butuh harga hari berikutnya
-TRADE = [h for h in hari if "2026-10-27" <= h <= "2026-11-27"]
+assert tutup == harga_tutup()
+SINYAL = [t for t in tanggal_resmi() if t < AKHIR]           # eksekusi butuh harga hari berikutnya
+TRADE = [h for h in hari if "2026-10-27" <= h <= AKHIR]
 assert all(h in bar[b] for b in BANK for h in TRADE)
-print(f"Sinyal {SINYAL[0]} s.d. {SINYAL[-1]} ({len(SINYAL)} hari); transaksi {TRADE[0]} s.d. {TRADE[-1]} ({len(TRADE)} hari bursa)\n")
+print(f"Sinyal {SINYAL[0]} s.d. {SINYAL[-1]} ({len(SINYAL)} hari); transaksi {TRADE[0]} s.d. {TRADE[-1]} "
+      f"({len(TRADE)} hari bursa)")
+print(f"Modal Rp{MODAL:,.0f} per strategi per bank; gabungan empat bank = Rp{4 * MODAL:,.0f} per strategi\n")
 
 
 def sinyal_model(m, kd):
@@ -38,120 +51,255 @@ def sinyal_rsi():
     return out
 
 
-STRAT = {
-    "Claude (agen + berita)": sinyal_model("claude", "agen_berita"),
-    "DeepSeek (agen + berita)": sinyal_model("deepseek", "agen_berita"),
-    "Claude (alur tetap)": sinyal_model("claude", "alur_tetap"),
-    "DeepSeek (alur tetap)": sinyal_model("deepseek", "alur_tetap"),
-    "Momentum 5 hari": {(t, b): pembanding.momentum(tutup[b], t, 5, hari)["keputusan"] for t in SINYAL for b in BANK},
+KET = {"agen_berita": "agen + berita", "agen_tanpa_berita": "agen tanpa berita", "alur_tetap": "alur tetap"}
+URUT = [("claude", "agen_berita"), ("deepseek", "agen_berita"), ("claude", "agen_tanpa_berita"),
+        ("deepseek", "agen_tanpa_berita"), ("claude", "alur_tetap"), ("deepseek", "alur_tetap")]
+STRAT = {f"{NAMA_MODEL[m]} {KODE[kd]} ({KET[kd]})": sinyal_model(m, kd) for m, kd in URUT}
+STRAT.update({
     "RSI": sinyal_rsi(),
-    "Beli & tahan (selalu BUY)": {(t, b): "BUY" for t in SINYAL for b in BANK},
-}
+    "Momentum 5 hari": {(t, b): pembanding.momentum(tutup[b], t, 5, hari)["keputusan"] for t in SINYAL for b in BANK},
+    "Selalu BUY": {(t, b): "BUY" for t in SINYAL for b in BANK},
+    "Selalu HOLD": {(t, b): "HOLD" for t in SINYAL for b in BANK},
+})
 
 
-def simulasi(sig, hold_keluar=False):
-    kas = {b: MODAL / 4 for b in BANK}; lembar = {b: 0.0 for b in BANK}; masuk = {}
-    kurva, transaksi, biaya, pegang = [("2026-10-26", MODAL)], [], 0.0, 0
-    for h in TRADE:
-        kemarin = hari[hari.index(h) - 1]
-        for b in BANK:
-            s, o = sig.get((kemarin, b)), bar[b][h]["Open"]
-            if s == "BUY" and lembar[b] == 0:
-                lembar[b] = kas[b] / (o * (1 + BELI)); biaya += kas[b] - lembar[b] * o
-                masuk[b] = (h, o, kas[b]); kas[b] = 0.0
-            elif (s == "SELL" or (hold_keluar and s == "HOLD")) and lembar[b] > 0:
-                hasil = lembar[b] * o * (1 - JUAL); biaya += lembar[b] * o - hasil
-                transaksi.append((b, *masuk[b][:2], h, o, hasil / masuk[b][2]))
-                kas[b], lembar[b] = hasil, 0.0
-            pegang += lembar[b] > 0
-        kurva.append((h, sum(kas[b] + lembar[b] * bar[b][h]["Close"] * (1 - JUAL) for b in BANK)))
-    for b in BANK:
-        if lembar[b] > 0:
-            c = bar[b][TRADE[-1]]["Close"]; hasil = lembar[b] * c * (1 - JUAL); biaya += lembar[b] * c - hasil
-            transaksi.append((b, *masuk[b][:2], f"{TRADE[-1]} (tutup)", c, hasil / masuk[b][2])); kas[b] = hasil
-    per_bank = {}
-    for b in BANK:
-        f = 1.0
-        for x in transaksi:
-            if x[0] == b:
-                f *= x[5]
-        per_bank[b] = f - 1
-    return {"akhir": sum(kas.values()), "kurva": kurva, "transaksi": transaksi, "biaya": biaya,
-            "pegang": pegang / (len(TRADE) * 4), "per_bank": per_bank}
-
-
-def faktor_ulang(transaksi, b):
-    """Hitung ulang cara kedua: hasil kali (harga jual x 0,9975) / (harga beli x 1,0015) per transaksi."""
+def faktor_ulang(transaksi):
+    """Cara kedua: hasil kali (harga jual x 0,9975) / (harga beli x 1,0015) untuk setiap transaksi."""
     f = 1.0
     for x in transaksi:
-        if x[0] == b:
-            f *= (x[4] * (1 - JUAL)) / (x[2] * (1 + BELI))
+        f *= (x["harga_jual"] * (1 - JUAL)) / (x["harga_beli"] * (1 + BELI))
     return f
 
 
-hasil = {n: simulasi(s) for n, s in STRAT.items()}
-print(f"{'Strategi':28}{'Nilai akhir':>14}{'Return':>9}{'Transaksi':>11}{'Waktu pegang':>14}{'Biaya':>9}"
-      f" | Return per bank (BBCA / BBRI / BMRI / BBNI)")
+def rp(x):
+    return f"Rp{x:,.0f}".replace(",", ".")
+
+
+def pr(x):
+    return f"{x:+.2f}%"
+
+
+# ---------------- Simulasi 1: per horizon ----------------
+def simulasi_horizon(sig, b, h):
+    kas, lembar, masuk, hari_jual = float(MODAL), 0.0, None, None
+    kurva, transaksi, biaya, sesi = [(AWAL, float(MODAL))], [], 0.0, 0
+    for d in TRADE:
+        i = hari.index(d)
+        t = hari[i - 1]                                         # hari sinyal (sinyal dibuat setelah tutup)
+        if lembar == 0 and sig.get((t, b)) == "BUY" and i - 1 + h < len(hari) and hari[i - 1 + h] <= AKHIR:
+            o = bar[b][d]["Open"]
+            lembar = kas / (o * (1 + BELI)); biaya += kas - lembar * o
+            masuk, hari_jual, kas = (t, d, o, kas), hari[i - 1 + h], 0.0
+        if lembar > 0:
+            sesi += 1
+            if d == hari_jual:
+                c = bar[b][d]["Close"]; hasil = lembar * c * (1 - JUAL); biaya += lembar * c - hasil
+                transaksi.append({"bank": b, "tanggal_sinyal": masuk[0], "tanggal_beli": masuk[1],
+                                  "harga_beli": masuk[2], "tanggal_jual": d, "harga_jual": c, "faktor": hasil / masuk[3]})
+                kas, lembar, hari_jual = hasil, 0.0, None
+        kurva.append((d, kas + lembar * bar[b][d]["Close"] * (1 - JUAL)))
+    assert lembar == 0                                          # semua transaksi selesai paling lambat 27 Nov
+    return {"akhir": kas, "kurva": kurva, "transaksi": transaksi, "biaya": biaya, "sesi": sesi}
+
+
+def hitung_sinyal_buy(sig, b, h, transaksi):
+    """Berapa BUY yang dipakai, tidak dipakai karena masih memegang saham, dan tidak dipakai karena lewat 27 Nov."""
+    buy = [t for t in SINYAL if sig[(t, b)] == "BUY"]
+    dipakai = {x["tanggal_sinyal"] for x in transaksi}
+    lewat = [t for t in buy if t not in dipakai and hari[hari.index(t) + h] > AKHIR]
+    pegang = [t for t in buy if t not in dipakai and t not in lewat]
+    return len(buy), len(dipakai), len(pegang), len(lewat)
+
+
+print("SIMULASI 1 - PER HORIZON: BUY di hari T -> beli di harga buka T+1, jual di harga tutup T+h")
+hasil_h = {h: {n: {b: simulasi_horizon(s, b, h) for b in BANK} for n, s in STRAT.items()} for h in HORIZON}
+h_ringkas, h_trx, h_kurva = [], [], []
+for h in HORIZON:
+    print(f"\n=== Horizon T+{h} {'(utama)' if h == 5 else '(eksploratif)'}: nilai akhir Rp1.000.000 per strategi per bank")
+    print(f"{'Strategi':32}" + "".join(f"{b:>22}" for b in BANK) + f"{'Gabungan (modal 4 juta)':>28}{'Trx':>5}{'Rugi':>5}")
+    for n, per in hasil_h[h].items():
+        for b, x in per.items():
+            assert abs(MODAL * faktor_ulang(x["transaksi"]) - x["akhir"]) < 0.01, (h, n, b)   # dua cara hitung sama
+            assert abs(x["kurva"][-1][1] - x["akhir"]) < 0.01
+            sebelum = None
+            for tr in x["transaksi"]:
+                i = hari.index(tr["tanggal_sinyal"])
+                assert STRAT[n][(tr["tanggal_sinyal"], b)] == "BUY"
+                assert hari[i + 1] == tr["tanggal_beli"] and hari[i + h] == tr["tanggal_jual"] <= AKHIR
+                assert sebelum is None or tr["tanggal_sinyal"] >= sebelum          # tidak tumpang tindih
+                sebelum = tr["tanggal_jual"]
+            assert x["sesi"] == h * len(x["transaksi"])
+        gab = sum(x["akhir"] for x in per.values())
+        trx = [tr for x in per.values() for tr in x["transaksi"]]
+        rugi = sum(1 for tr in trx if tr["faktor"] < 1)
+        kurva_g = [(per[BANK[0]]["kurva"][i][0], sum(per[b]["kurva"][i][1] for b in BANK))
+                   for i in range(len(per[BANK[0]]["kurva"]))]
+        t_min, v_min = min(kurva_g, key=lambda a: a[1])
+        sel = "".join("{:>22}".format(f"{rp(x['akhir'])} ({pr((x['akhir'] / MODAL - 1) * 100)})") for x in per.values())
+        print(f"{n:32}{sel}{rp(gab) + ' (' + pr((gab / (4 * MODAL) - 1) * 100) + ')':>28}{len(trx):>5}{rugi:>5}")
+        baris = {"horizon": f"T+{h}", "strategi": n}
+        sinyal_info = [0, 0, 0, 0]
+        for b, x in per.items():
+            baris[f"nilai_akhir_{b}"] = round(x["akhir"])
+            baris[f"return_{b}_persen"] = round((x["akhir"] / MODAL - 1) * 100, 2)
+            baris[f"transaksi_{b}"] = len(x["transaksi"])
+            sinyal_info = [a + c for a, c in zip(sinyal_info, hitung_sinyal_buy(STRAT[n], b, h, x["transaksi"]))]
+        baris.update({"nilai_akhir_gabungan": round(gab), "return_gabungan_persen": round((gab / (4 * MODAL) - 1) * 100, 2),
+                      "jumlah_transaksi": len(trx), "transaksi_untung": len(trx) - rugi, "transaksi_rugi": rugi,
+                      "sinyal_buy": sinyal_info[0], "buy_dipakai": sinyal_info[1],
+                      "buy_tidak_dipakai_masih_pegang": sinyal_info[2], "buy_tidak_dipakai_lewat_27_nov": sinyal_info[3],
+                      "hari_pegang": sum(x["sesi"] for x in per.values()),
+                      "hari_pegang_persen": round(sum(x["sesi"] for x in per.values()) / (4 * len(TRADE)) * 100, 1),
+                      "biaya_gabungan": round(sum(x["biaya"] for x in per.values())),
+                      "nilai_terendah_gabungan": round(v_min), "tanggal_terendah": t_min})
+        assert sinyal_info[0] == sum(sinyal_info[1:])
+        h_ringkas.append(baris)
+        for b, x in per.items():
+            for tr in x["transaksi"]:
+                lab = inti.kunci_jawaban(tutup[b], tr["tanggal_sinyal"], h, hari)
+                assert lab["status"] == inti.STATUS_ADA
+                h_trx.append({"horizon": f"T+{h}", "strategi": n, "bank": b, "tanggal_sinyal": tr["tanggal_sinyal"],
+                              "label": lab["kunci"], "return_label_persen": lab["perubahan_persen"],
+                              "tanggal_beli": tr["tanggal_beli"], "harga_beli": tr["harga_beli"],
+                              "tanggal_jual": tr["tanggal_jual"], "harga_jual": tr["harga_jual"],
+                              "faktor": round(tr["faktor"], 6), "return_persen": round((tr["faktor"] - 1) * 100, 2)})
+    for i, (tg, _) in enumerate(hasil_h[h]["Selalu HOLD"]["BBCA"]["kurva"]):
+        h_kurva.append({"horizon": f"T+{h}", "tanggal": tg,
+                        **{n: round(sum(hasil_h[h][n][b]["kurva"][i][1] for b in BANK)) for n in STRAT}})
+print("\n(Setiap nilai akhir sudah dihitung dua cara, simulasi harian dan daftar transaksi, dan hasilnya sama.)")
+print(f"Jumlah transaksi simulasi 1 (semua horizon dan strategi): {len(h_trx)}")
+
+print("\nRingkasan return gabungan empat bank (modal Rp4 juta) per horizon:")
+print(f"{'Strategi':32}" + "".join(f"{'T+' + str(h):>10}" for h in HORIZON))
+for n in STRAT:
+    print(f"{n:32}" + "".join(f"{pr(r['return_gabungan_persen']):>10}" for h in HORIZON
+                              for r in h_ringkas if r["horizon"] == f"T+{h}" and r["strategi"] == n))
+
+print("\nContoh hitungan satu transaksi (horizon T+5, DeepSeek A, BBCA, transaksi pertama):")
+contoh = hasil_h[5]["DeepSeek A (agen + berita)"]["BBCA"]["transaksi"][0]
+f = (contoh["harga_jual"] * (1 - JUAL)) / (contoh["harga_beli"] * (1 + BELI))
+print(f"  sinyal {contoh['tanggal_sinyal']}; beli {contoh['tanggal_beli']} @ {contoh['harga_beli']:.0f} (harga buka); "
+      f"jual {contoh['tanggal_jual']} @ {contoh['harga_jual']:.0f} (harga tutup)")
+print(f"  ({contoh['harga_jual']:.0f} x 0,9975) / ({contoh['harga_beli']:.0f} x 1,0015) = {f:.4f} -> "
+      f"Rp1.000.000 menjadi {rp(MODAL * f)}")
+
+
+# ---------------- Simulasi 2: ikut sinyal ----------------
+def simulasi_sinyal(sig, b, hold_keluar=False):
+    """Satu strategi di satu bank dengan modal MODAL."""
+    kas, lembar, masuk = float(MODAL), 0.0, None
+    kurva, transaksi, biaya, pegang = [(AWAL, float(MODAL))], [], 0.0, 0
+    for d in TRADE:
+        s, o = sig.get((hari[hari.index(d) - 1], b)), bar[b][d]["Open"]
+        if s == "BUY" and lembar == 0:
+            lembar = kas / (o * (1 + BELI)); biaya += kas - lembar * o; masuk = (d, o, kas); kas = 0.0
+        elif (s == "SELL" or (hold_keluar and s == "HOLD")) and lembar > 0:
+            hasil = lembar * o * (1 - JUAL); biaya += lembar * o - hasil
+            transaksi.append({"bank": b, "tanggal_beli": masuk[0], "harga_beli": masuk[1], "tanggal_jual": d,
+                              "harga_jual": o, "faktor": hasil / masuk[2]})
+            kas, lembar = hasil, 0.0
+        pegang += lembar > 0
+        kurva.append((d, kas + lembar * bar[b][d]["Close"] * (1 - JUAL)))
+    if lembar > 0:
+        c = bar[b][TRADE[-1]]["Close"]; hasil = lembar * c * (1 - JUAL); biaya += lembar * c - hasil
+        transaksi.append({"bank": b, "tanggal_beli": masuk[0], "harga_beli": masuk[1],
+                          "tanggal_jual": f"{TRADE[-1]} (tutup)", "harga_jual": c, "faktor": hasil / masuk[2]})
+        kas = hasil
+    return {"akhir": kas, "kurva": kurva, "transaksi": transaksi, "biaya": biaya, "pegang": pegang / len(TRADE)}
+
+
+print("\n\nSIMULASI 2 - IKUT SINYAL: BUY = beli, SELL = jual, HOLD = tidak berbuat apa-apa")
+hasil = {n: {b: simulasi_sinyal(s, b) for b in BANK} for n, s in STRAT.items()}
+print("Nilai akhir Rp1.000.000 per strategi per bank (return dalam kurung):")
+print(f"{'Strategi':32}" + "".join(f"{b:>22}" for b in BANK) + f"{'Gabungan (modal 4 juta)':>28}{'Trx':>5}{'Rugi':>5}")
 ringkas, log_trx = [], []
-for n, h in hasil.items():
-    ulang = sum(MODAL / 4 * faktor_ulang(h["transaksi"], b) for b in BANK)
-    assert abs(ulang - h["akhir"]) < 0.01, (n, ulang, h["akhir"])      # dua cara hitung harus sama
-    assert abs(h["kurva"][-1][1] - h["akhir"]) < 0.01                    # titik akhir kurva = nilai akhir
-    print(f"{n:28}{h['akhir']:>14,.0f}{(h['akhir'] / MODAL - 1) * 100:>8.2f}%{2 * len(h['transaksi']):>11}"
-          f"{h['pegang'] * 100:>13.0f}%{h['biaya']:>9,.0f} | " + " / ".join(f"{h['per_bank'][b] * 100:+.1f}%" for b in BANK))
-    ringkas.append({"strategi": n, "nilai_akhir": round(h["akhir"]), "return_persen": round((h["akhir"] / MODAL - 1) * 100, 2),
-                    "transaksi_beli_jual": 2 * len(h["transaksi"]), "waktu_pegang_persen": round(h["pegang"] * 100, 1),
-                    "biaya": round(h["biaya"]), **{f"return_{b}_persen": round(h["per_bank"][b] * 100, 2) for b in BANK}})
-    for x in h["transaksi"]:
-        log_trx.append({"strategi": n, "bank": x[0], "tanggal_beli": x[1], "harga_beli": x[2], "tanggal_jual": x[3],
-                        "harga_jual": x[4], "faktor": round(x[5], 6), "return_persen": round((x[5] - 1) * 100, 2)})
-print("(Transaksi dihitung sebagai jumlah beli + jual; nilai akhir sudah dicek dua cara dan sama.)")
+for n, per in hasil.items():
+    for b, x in per.items():
+        assert abs(MODAL * faktor_ulang(x["transaksi"]) - x["akhir"]) < 0.01, (n, b)   # dua cara hitung harus sama
+        assert abs(x["kurva"][-1][1] - x["akhir"]) < 0.01                               # titik akhir kurva = nilai akhir
+    gab = sum(x["akhir"] for x in per.values())
+    trx = [tr for x in per.values() for tr in x["transaksi"]]
+    rugi = sum(1 for tr in trx if tr["faktor"] < 1)
+    sel = "".join("{:>22}".format(f"{rp(x['akhir'])} ({pr((x['akhir'] / MODAL - 1) * 100)})") for x in per.values())
+    print(f"{n:32}{sel}{rp(gab) + ' (' + pr((gab / (4 * MODAL) - 1) * 100) + ')':>28}{len(trx):>5}{rugi:>5}")
+    baris = {"strategi": n}
+    for b, x in per.items():
+        baris[f"nilai_akhir_{b}"] = round(x["akhir"])
+        baris[f"return_{b}_persen"] = round((x["akhir"] / MODAL - 1) * 100, 2)
+        baris[f"transaksi_{b}"] = len(x["transaksi"])
+    baris.update({"nilai_akhir_gabungan": round(gab), "return_gabungan_persen": round((gab / (4 * MODAL) - 1) * 100, 2),
+                  "jumlah_transaksi": len(trx), "transaksi_untung": len(trx) - rugi, "transaksi_rugi": rugi,
+                  "waktu_pegang_persen": round(sum(x["pegang"] for x in per.values()) / 4 * 100, 1),
+                  "biaya_gabungan": round(sum(x["biaya"] for x in per.values()))})
+    ringkas.append(baris)
+    for tr in trx:
+        log_trx.append({"strategi": n, "bank": tr["bank"], "tanggal_beli": tr["tanggal_beli"], "harga_beli": tr["harga_beli"],
+                        "tanggal_jual": tr["tanggal_jual"], "harga_jual": tr["harga_jual"], "faktor": round(tr["faktor"], 6),
+                        "return_persen": round((tr["faktor"] - 1) * 100, 2),
+                        "nilai_akhir_dari_1_juta": round(MODAL * tr["faktor"])})
+print("(Setiap nilai akhir sudah dihitung dua cara, simulasi harian dan daftar transaksi, dan hasilnya sama.)")
+bh = hasil["Selalu BUY"]
+for b in BANK:     # Selalu BUY pada simulasi 2 = buy & hold: satu kali beli 27 Okt, dijual 27 Nov
+    assert len(bh[b]["transaksi"]) == 1 and bh[b]["transaksi"][0]["tanggal_beli"] == TRADE[0]
+assert all(hasil["Selalu HOLD"][b]["akhir"] == MODAL for b in BANK)
 
-print("\nVarian: HOLD = jual dan keluar")
+print("\nVarian: HOLD = jual dan keluar (gabungan empat bank, modal 4 juta)")
 varian = []
-for n in ("Claude (agen + berita)", "DeepSeek (agen + berita)", "Momentum 5 hari", "Beli & tahan (selalu BUY)"):
-    v = simulasi(STRAT[n], hold_keluar=True)
-    print(f"  {n:28}{v['akhir']:>14,.0f}{(v['akhir'] / MODAL - 1) * 100:>8.2f}%")
-    varian.append({"strategi": n, "nilai_akhir": round(v["akhir"]), "return_persen": round((v["akhir"] / MODAL - 1) * 100, 2)})
+for n in STRAT:
+    v = sum(simulasi_sinyal(STRAT[n], b, hold_keluar=True)["akhir"] for b in BANK)
+    print(f"  {n:32} {rp(v)} ({pr((v / (4 * MODAL) - 1) * 100)})")
+    varian.append({"strategi": n, "nilai_akhir_gabungan": round(v), "return_persen": round((v / (4 * MODAL) - 1) * 100, 2)})
 
-print("\nTitik terendah (nilai harian) dan transaksi rugi:")
-minus = []
-for n in ("Claude (agen + berita)", "DeepSeek (agen + berita)", "Beli & tahan (selalu BUY)"):
-    h = hasil[n]
-    t_min, v_min = min(h["kurva"], key=lambda x: x[1])
-    bawah = [t for t, v in h["kurva"] if v < MODAL]
-    rugi = [x for x in h["transaksi"] if x[5] < 1]
-    print(f"  {n:28} terendah Rp{v_min:,.0f} ({(v_min / MODAL - 1) * 100:+.2f}%) pada {t_min}; di bawah modal "
-          f"{bawah[0]} s.d. {bawah[-1]} ({len(bawah)} hari); transaksi rugi {len(rugi)} dari {len(h['transaksi'])}")
-    for x in rugi:
-        print(f"      rugi: {x[0]} beli {x[1]} @ {x[2]:.0f} -> jual {x[3]} @ {x[4]:.0f} = {(x[5] - 1) * 100:+.2f}%")
-    minus.append({"strategi": n, "nilai_terendah": round(v_min), "tanggal_terendah": t_min,
-                  "hari_di_bawah_modal": len(bawah), "transaksi_rugi": len(rugi), "transaksi_selesai": len(h["transaksi"])})
+print("\nTitik terendah nilai harian gabungan empat bank (modal 4 juta) dan transaksi rugi:")
+minus, kurva_gab = [], {}
+for n, per in hasil.items():
+    kurva_gab[n] = [(per[BANK[0]]["kurva"][i][0], sum(per[b]["kurva"][i][1] for b in BANK))
+                    for i in range(len(per[BANK[0]]["kurva"]))]
+for n in STRAT:
+    t_min, v_min = min(kurva_gab[n], key=lambda a: a[1])
+    bawah = [t for t, v in kurva_gab[n] if v < 4 * MODAL - 0.5]
+    trx = [tr for x in hasil[n].values() for tr in x["transaksi"]]
+    rugi = [tr for tr in trx if tr["faktor"] < 1]
+    print(f"  {n:32} terendah {rp(v_min)} ({pr((v_min / (4 * MODAL) - 1) * 100)}) pada {t_min}; "
+          f"{len(bawah)} hari di bawah modal; transaksi rugi {len(rugi)} dari {len(trx)}")
+    for tr in rugi:
+        print(f"      rugi: {tr['bank']} beli {tr['tanggal_beli']} @ {tr['harga_beli']:.0f} -> jual {tr['tanggal_jual']} "
+              f"@ {tr['harga_jual']:.0f} = {pr((tr['faktor'] - 1) * 100)}")
+    minus.append({"strategi": n, "nilai_terendah_gabungan": round(v_min), "tanggal_terendah": t_min,
+                  "hari_di_bawah_modal": len(bawah), "transaksi_rugi": len(rugi), "transaksi_selesai": len(trx)})
 
-print("\nContoh hitungan manual: DeepSeek (agen + berita), BBCA, modal Rp250.000")
+print("\nContoh hitungan manual: DeepSeek A (agen + berita), BBCA, modal Rp1.000.000")
 f_total = 1.0
-for x in hasil["DeepSeek (agen + berita)"]["transaksi"]:
-    if x[0] == "BBCA":
-        f = (x[4] * (1 - JUAL)) / (x[2] * (1 + BELI)); f_total *= f
-        print(f"  beli {x[1]} @ {x[2]:.0f} -> jual {x[3]} @ {x[4]:.0f}: ({x[4]:.0f} x 0,9975) / ({x[2]:.0f} x 1,0015) = {f:.4f}")
-print(f"  Rp250.000 x {f_total:.4f} = Rp{250_000 * f_total:,.0f} ({(f_total - 1) * 100:+.1f}%)")
+for tr in hasil["DeepSeek A (agen + berita)"]["BBCA"]["transaksi"]:
+    f = (tr["harga_jual"] * (1 - JUAL)) / (tr["harga_beli"] * (1 + BELI)); f_total *= f
+    print(f"  beli {tr['tanggal_beli']} @ {tr['harga_beli']:.0f} -> jual {tr['tanggal_jual']} @ {tr['harga_jual']:.0f}: "
+          f"({tr['harga_jual']:.0f} x 0,9975) / ({tr['harga_beli']:.0f} x 1,0015) = {f:.4f}")
+print(f"  Rp1.000.000 x {f_total:.4f} = {rp(MODAL * f_total)} ({pr((f_total - 1) * 100)})")
 
-kurva_rows = []
-for i, (t, _) in enumerate(hasil["Claude (agen + berita)"]["kurva"]):
-    kurva_rows.append({"tanggal": t, **{n: round(h["kurva"][i][1]) for n, h in hasil.items()}})
-dasar = "2026-10-26"
-harga_rows = [{"tanggal": t, **{b: round((tutup[b][t] / tutup[b][dasar] - 1) * 100, 2) for b in BANK}}
-              for t in [dasar] + TRADE]
+tanggal_kurva = [t for t, _ in kurva_gab["Selalu HOLD"]]
+kurva_rows = [{"tanggal": t, **{n: round(kurva_gab[n][i][1]) for n in hasil}} for i, t in enumerate(tanggal_kurva)]
+kurva_bank_rows = [{"tanggal": t, "bank": b, **{n: round(hasil[n][b]["kurva"][i][1]) for n in hasil}}
+                   for b in BANK for i, t in enumerate(tanggal_kurva)]
+harga_rows = [{"tanggal": t, **{b: round((tutup[b][t] / tutup[b][AWAL] - 1) * 100, 2) for b in BANK}}
+              for t in [AWAL] + TRADE]
 print("\nPergerakan harga tutup (% dari 26 Okt): terendah dan akhir")
 for b in BANK:
     t_min = min(TRADE, key=lambda t: tutup[b][t])
-    print(f"  {b}: terendah {harga_rows[[r['tanggal'] for r in harga_rows].index(t_min)][b]:+.2f}% pada {t_min}; "
+    print(f"  {b}: terendah {(tutup[b][t_min] / tutup[b][AWAL] - 1) * 100:+.2f}% pada {t_min}; "
           f"27 Nov {harga_rows[-1][b]:+.2f}%")
+print("\nHarga per lot (100 lembar) tertinggi saat beli, untuk cek apakah Rp1 juta cukup membeli satu lot:")
+for b in BANK:
+    o_maks = max(bar[b][t]["Open"] for t in TRADE)
+    print(f"  {b}: harga buka tertinggi {o_maks:,.0f} -> satu lot {rp(o_maks * 100 * (1 + BELI))}")
 
+tulis_csv("paper_trading_horizon_ringkasan.csv", list(h_ringkas[0]), h_ringkas)
+tulis_csv("paper_trading_horizon_transaksi.csv", list(h_trx[0]), h_trx)
+tulis_csv("paper_trading_horizon_kurva_harian.csv", list(h_kurva[0]), h_kurva)
 tulis_csv("paper_trading_ringkasan.csv", list(ringkas[0]), ringkas)
 tulis_csv("paper_trading_varian_hold_keluar.csv", list(varian[0]), varian)
 tulis_csv("paper_trading_titik_terendah.csv", list(minus[0]), minus)
 tulis_csv("paper_trading_transaksi.csv", list(log_trx[0]), log_trx)
 tulis_csv("paper_trading_kurva_harian.csv", list(kurva_rows[0]), kurva_rows)
+tulis_csv("paper_trading_kurva_per_bank.csv", list(kurva_bank_rows[0]), kurva_bank_rows)
 tulis_csv("pergerakan_harga_bank.csv", list(harga_rows[0]), harga_rows)
-print("\nBerkas: hasil/data/paper_trading_*.csv, hasil/data/pergerakan_harga_bank.csv")
+print("\nFile: hasil/data/paper_trading_*.csv, hasil/data/pergerakan_harga_bank.csv")

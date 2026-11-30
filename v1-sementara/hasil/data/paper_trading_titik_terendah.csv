@@ -1,4 +1,11 @@
-strategi,nilai_terendah,tanggal_terendah,hari_di_bawah_modal,transaksi_rugi,transaksi_selesai
-Claude (agen + berita),966865,2026-11-04,11,1,5
-DeepSeek (agen + berita),996985,2026-10-27,5,1,6
-Beli & tahan (selalu BUY),936231,2026-11-03,10,0,4
+strategi,nilai_terendah_gabungan,tanggal_terendah,hari_di_bawah_modal,transaksi_rugi,transaksi_selesai
+Claude A (agen + berita),3867459,2026-11-04,11,1,5
+DeepSeek A (agen + berita),3987941,2026-10-27,5,1,6
+Claude B (agen tanpa berita),3987218,2026-11-11,2,0,4
+DeepSeek B (agen tanpa berita),3987941,2026-10-27,1,0,6
+Claude C (alur tetap),3926355,2026-11-03,10,0,4
+DeepSeek C (alur tetap),3870002,2026-11-03,11,2,8
+RSI,3975844,2026-11-03,4,0,1
+Momentum 5 hari,3855006,2026-10-30,12,4,8
+Selalu BUY,3744923,2026-11-03,10,0,4
+Selalu HOLD,4000000,2026-10-26,0,0,0

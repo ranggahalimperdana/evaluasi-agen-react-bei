@@ -31,7 +31,7 @@ for m in MODEL:
                                 "token_keluaran": tt["output_tokens"], "token_penalaran": tt.get("reasoning_tokens") or 0,
                                 "jumlah_percobaan": len(r["percobaan"]), "pernah_batas_langkah": kena})
         total = st.mean(masuk) + st.mean(keluar)
-        print(f"  {NAMA_MODEL[m]} {KODE[kd]}: rata-rata per kasus masukan {st.mean(masuk):,.0f} | keluaran {st.mean(keluar):,.0f}"
+        print(f"  {NAMA_MODEL[m]} {KODE[kd]}: rata-rata per kasus input {st.mean(masuk):,.0f} | output {st.mean(keluar):,.0f}"
               f" (penalaran {st.mean(nalar):,.0f}) | total {total:,.0f} | pernah mencapai batas langkah: {batas}")
         ringkasan.append({"model": m, "kondisi": kd, "kasus": len(masuk), "masukan_rata2": round(st.mean(masuk)),
                           "keluaran_rata2": round(st.mean(keluar)), "penalaran_rata2": round(st.mean(nalar)),
@@ -44,4 +44,4 @@ for m in MODEL:
     print(f"Rasio {NAMA_MODEL[m]} A / {NAMA_MODEL[m]} C: {r[(m, 'agen_berita')] / r[(m, 'alur_tetap')]:.2f}x")
 tulis_csv("token_per_run.csv", list(per_run[0]), per_run)
 tulis_csv("ringkasan_token.csv", list(ringkasan[0]), ringkasan)
-print("Berkas: hasil/data/token_per_run.csv, hasil/data/ringkasan_token.csv")
+print("File: hasil/data/token_per_run.csv, hasil/data/ringkasan_token.csv")

@@ -1,4 +1,4 @@
-pelaku,n,benar,akurasi,macro_f1,recall_buy,recall_hold,recall_sell,f1_buy,f1_hold,f1_sell,keputusan_buy,keputusan_hold,keputusan_sell,tidak_valid
+nama,n,benar,akurasi,macro_f1,recall_buy,recall_hold,recall_sell,f1_buy,f1_hold,f1_sell,keputusan_buy,keputusan_hold,keputusan_sell,tidak_valid
 Claude A,76,21,0.2763,0.2026,0.3947,0.2308,0.0,0.411,0.1967,0.0,35,35,5,1
 Claude B,76,18,0.2368,0.2072,0.1842,0.3846,0.0833,0.2333,0.2632,0.125,22,50,4,0
 Claude C,76,17,0.2237,0.1658,0.2632,0.2692,0.0,0.303,0.1944,0.0,28,46,1,1

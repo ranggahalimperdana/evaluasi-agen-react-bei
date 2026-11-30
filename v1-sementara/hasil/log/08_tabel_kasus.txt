@@ -1,20 +1,20 @@
 ==============================================================================
 08 - TABEL PER KASUS
 ==============================================================================
-Dijalankan          : 2026-11-30 21:07:20 WIB (Python 3.13.18)
+Dijalankan          : 2026-11-30 21:57:59 WIB (Python 3.13.18)
 Commit repo utama   : c12192430a39400e07ce8e53548de480ea0f7f37
-Sidik data masukan  : 9e3a3083613cada20e5893e7cadeb43e0d8fae400f6a927dc8199b552878cdad (722 berkas, hanya dibaca)
-Sidik rumus inti.py          : 8714125b436e1d2903344a94728a45cba9f2621621ee03251de0788291961032
-Sidik rumus pembanding.py    : 695e6e469d4c06642e4ad5273f860285931ddf637bc11c2ae880239e160c3311
-Sidik rumus klaim_numerik.py : 87e74b1885d74e04b77f1a76f4253a50270756006beab7ea37bd5ff387e6422f
+Hash data input     : 9e3a3083613cada20e5893e7cadeb43e0d8fae400f6a927dc8199b552878cdad (722 file, hanya dibaca)
+Hash rumus inti.py           : 8714125b436e1d2903344a94728a45cba9f2621621ee03251de0788291961032
+Hash rumus pembanding.py     : 695e6e469d4c06642e4ad5273f860285931ddf637bc11c2ae880239e160c3311
+Hash rumus klaim_numerik.py  : 87e74b1885d74e04b77f1a76f4253a50270756006beab7ea37bd5ff387e6422f
 Batas data / label  : run s.d. 2026-11-27; label T+5 s.d. 2026-11-20; harga dari snapshot 2026-11-27
 ------------------------------------------------------------------------------
-Baris: 96 kasus (2026-10-26 s.d. 2026-11-27); kunci T+5 sudah ada: 76, menunggu: 20
-Kolom: tanggal, bank, return_T1_persen, kunci_T1, return_T2_persen, kunci_T2, return_T3_persen, kunci_T3, return_T4_persen, kunci_T4, return_T5_persen, kunci_T5, rsi_14, sinyal_rsi, momentum_5_hari_persen, sinyal_momentum, Claude A, Claude B, Claude C, DeepSeek A, DeepSeek B, DeepSeek C
+Baris: 96 kasus (2026-10-26 s.d. 2026-11-27); label T+5 sudah ada: 76, menunggu: 20
+Kolom: tanggal, bank, return_T1_persen, label_T1, return_T2_persen, label_T2, return_T3_persen, label_T3, return_T4_persen, label_T4, return_T5_persen, label_T5, rsi_14, sinyal_rsi, momentum_5_hari_persen, sinyal_momentum, Claude A, Claude B, Claude C, DeepSeek A, DeepSeek B, DeepSeek C
 
-Contoh 3 baris pertama (kunci T+5 dan keputusan kondisi A):
+Contoh 3 baris pertama (label T+5 dan keputusan kondisi A):
   2026-10-26 BBCA: return T+5 0.8097% -> HOLD | Claude A HOLD | DeepSeek A BUY
   2026-10-26 BBRI: return T+5 -3.0928% -> SELL | Claude A HOLD | DeepSeek A HOLD
   2026-10-26 BMRI: return T+5 -5.3708% -> SELL | Claude A BUY | DeepSeek A TIDAK VALID
 
-Berkas: hasil/data/tabel_kasus.csv
+File: hasil/data/tabel_kasus.csv

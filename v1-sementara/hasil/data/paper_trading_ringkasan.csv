@@ -1,8 +1,11 @@
-strategi,nilai_akhir,return_persen,transaksi_beli_jual,waktu_pegang_persen,biaya,return_BBCA_persen,return_BBRI_persen,return_BMRI_persen,return_BBNI_persen
-Claude (agen + berita),1077811,7.78,10,71.9,5155,13.9,11.87,1.44,3.92
-DeepSeek (agen + berita),1105943,10.59,12,56.2,6340,21.98,2.23,9.62,8.55
-Claude (alur tetap),1072166,7.22,8,65.6,4185,12.23,7.96,2.93,5.75
-DeepSeek (alur tetap),1080327,8.03,16,74.0,8210,14.65,7.96,5.49,4.03
-Momentum 5 hari,1068183,6.82,16,70.8,8034,17.97,5.64,1.42,2.25
-RSI,1031009,3.1,2,15.6,1079,12.4,0.0,0.0,0.0
-Beli & tahan (selalu BUY),1090110,9.01,8,100.0,4230,20.97,7.96,3.19,3.92
+strategi,nilai_akhir_BBCA,return_BBCA_persen,transaksi_BBCA,nilai_akhir_BBRI,return_BBRI_persen,transaksi_BBRI,nilai_akhir_BMRI,return_BMRI_persen,transaksi_BMRI,nilai_akhir_BBNI,return_BBNI_persen,transaksi_BBNI,nilai_akhir_gabungan,return_gabungan_persen,jumlah_transaksi,transaksi_untung,transaksi_rugi,waktu_pegang_persen,biaya_gabungan
+Claude A (agen + berita),1138997,13.9,1,1118702,11.87,1,1014359,1.44,2,1039185,3.92,1,4311244,7.78,5,4,1,71.9,20620
+DeepSeek A (agen + berita),1219829,21.98,2,1022303,2.23,1,1096163,9.62,1,1085476,8.55,2,4423772,10.59,6,5,1,56.2,25361
+Claude B (agen tanpa berita),1122260,12.23,1,1005867,0.59,1,1006221,0.62,1,1057524,5.75,1,4191873,4.8,4,4,0,41.7,16497
+DeepSeek B (agen tanpa berita),1242052,24.21,2,1022303,2.23,1,1008808,0.88,1,1088517,8.85,2,4361681,9.04,6,6,0,41.7,25521
+Claude C (alur tetap),1122260,12.23,1,1079587,7.96,1,1029292,2.93,1,1057524,5.75,1,4288663,7.22,4,4,0,65.6,16740
+DeepSeek C (alur tetap),1146509,14.65,3,1079587,7.96,1,1054910,5.49,1,1040301,4.03,3,4321306,8.03,8,6,2,74.0,32842
+RSI,1124035,12.4,1,1000000,0.0,0,1000000,0.0,0,1000000,0.0,0,4124035,3.1,1,1,0,15.6,4315
+Momentum 5 hari,1179715,17.97,2,1056411,5.64,2,1014155,1.42,2,1022451,2.25,2,4272732,6.82,8,4,4,70.8,32135
+Selalu BUY,1209724,20.97,1,1079587,7.96,1,1031944,3.19,1,1039185,3.92,1,4360441,9.01,4,4,0,100.0,16919
+Selalu HOLD,1000000,0.0,0,1000000,0.0,0,1000000,0.0,0,1000000,0.0,0,4000000,0.0,0,0,0,0.0,0

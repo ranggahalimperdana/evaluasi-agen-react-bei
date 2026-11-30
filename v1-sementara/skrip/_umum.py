@@ -5,7 +5,7 @@ diatur lewat variabel lingkungan REPO_UTAMA. Tidak ada berkas di repo utama yang
 ditulis atau diubah. Semua keluaran ditulis ke folder ../hasil.
 
 Rumus label, skor, baseline, dan klaim numerik diambil dari ../rumus/evaluasi, yaitu
-salinan persis berkas di repo utama yang sidik SHA-256-nya tercatat di praregistrasi
+salinan persis berkas di repo utama yang hash SHA-256-nya tercatat di praregistrasi
 (preregistration/live_prereg.json, 26 Oktober 2026).
 """
 
@@ -38,7 +38,7 @@ TIDAK_VALID = inti.TIDAK_VALID
 
 BATAS_DATA = "2026-11-27"      # data run resmi terakhir yang dipakai v1
 BATAS_LABEL = "2026-11-20"     # tanggal terakhir yang label T+5-nya sudah lengkap per 27 Nov
-SNAPSHOT_HARGA = "2026-11-27"  # deret harga yang dipakai; BUKAN harga beku resmi (dibekukan setelah 11 Des)
+SNAPSHOT_HARGA = "2026-11-27"  # data harga yang dipakai; BUKAN data harga final (diambil setelah 11 Des)
 WIB = dt.timezone(dt.timedelta(hours=7))
 
 
@@ -117,8 +117,8 @@ def _sha256_berkas(jalur: Path) -> str:
     return hashlib.sha256(jalur.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def sidik_masukan() -> tuple[str, int]:
-    """Satu sidik SHA-256 untuk semua berkas masukan yang dibaca v1, plus jumlah berkasnya."""
+def hash_masukan() -> tuple[str, int]:
+    """Satu hash SHA-256 untuk semua berkas masukan yang dibaca v1, plus jumlah berkasnya."""
     berkas = []
     for t in tanggal_resmi():
         berkas += sorted((RESMI / t).glob("*.json"))
@@ -133,21 +133,21 @@ def sidik_masukan() -> tuple[str, int]:
 
 
 def kepala(judul: str) -> None:
-    """Cetak identitas run: kapan, data apa, dan rumus apa. Ini bagian dari bukti di log."""
+    """Cetak keterangan run: kapan, data apa, dan rumus apa. Ini bagian dari bukti di log."""
     try:
         commit = subprocess.run(["git", "-C", str(REPO_UTAMA), "rev-parse", "HEAD"],
                                 capture_output=True, text=True, check=True).stdout.strip()
     except Exception:  # noqa: BLE001
         commit = "tidak diketahui"
-    sidik, n = sidik_masukan()
+    nilai_hash, n = hash_masukan()
     print("=" * 78)
     print(judul)
     print("=" * 78)
     print(f"Dijalankan          : {dt.datetime.now(WIB):%Y-%m-%d %H:%M:%S} WIB (Python {platform.python_version()})")
     print(f"Commit repo utama   : {commit}")
-    print(f"Sidik data masukan  : {sidik} ({n} berkas, hanya dibaca)")
+    print(f"Hash data input     : {nilai_hash} ({n} file, hanya dibaca)")
     for f in ("inti.py", "pembanding.py", "klaim_numerik.py"):
-        print(f"Sidik rumus {f:17}: {_sha256_berkas(V1 / 'rumus' / 'evaluasi' / f)}")
+        print(f"Hash rumus {f:18}: {_sha256_berkas(V1 / 'rumus' / 'evaluasi' / f)}")
     print(f"Batas data / label  : run s.d. {BATAS_DATA}; label T+5 s.d. {BATAS_LABEL}; harga dari snapshot {SNAPSHOT_HARGA}")
     print("-" * 78)
 

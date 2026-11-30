@@ -44,4 +44,4 @@ for m in MODEL:
 
 tulis_csv("klaim_numerik_per_narasi.csv", list(per_narasi[0]), per_narasi)
 tulis_csv("ringkasan_klaim_numerik.csv", list(ringkasan[0]), ringkasan)
-print("\nBerkas: hasil/data/klaim_numerik_per_narasi.csv, hasil/data/ringkasan_klaim_numerik.csv")
+print("\nFile: hasil/data/klaim_numerik_per_narasi.csv, hasil/data/ringkasan_klaim_numerik.csv")

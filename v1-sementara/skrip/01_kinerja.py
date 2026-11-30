@@ -1,7 +1,7 @@
 """01 - Kinerja klasifikasi sementara (RQ1, RQ2, dan bagian kinerja RQ3).
 
 Kasus: satu bank pada satu hari bursa, 26 Okt s.d. BATAS_LABEL (label T+5 sudah lengkap).
-Kunci jawaban: return harga tutup T ke T+5, BUY > +2%, SELL < -2%, selain itu HOLD
+Label: return harga tutup T ke T+5, BUY > +2%, SELL < -2%, selain itu HOLD
 (inti.kunci_jawaban). Jawaban tidak valid dihitung salah (inti.skor, tidak_valid_salah=True).
 Deskriptif saja: tanpa uji McNemar dan tanpa interval kepercayaan.
 """
@@ -35,13 +35,13 @@ print(f"Tanggal dinilai : {len(tanggal)} hari bursa ({tanggal[0]} s.d. {tanggal[
 print(f"Tanggal hilang  : {tanggal_hilang(BATAS_LABEL)} (tidak diganti, sesuai K4)")
 print(f"Kasus           : {len(kasus)} per model per kondisi")
 sk = inti.skor([(x["kunci"], "HOLD") for x in kasus])["sebaran_kunci"]
-print(f"Sebaran kunci T+5 (±2%): BUY {sk['BUY']}, HOLD {sk['HOLD']}, SELL {sk['SELL']}\n")
+print(f"Distribusi label T+5 (±2%): BUY {sk['BUY']}, HOLD {sk['HOLD']}, SELL {sk['SELL']}\n")
 
 PELAKU = [f"{NAMA_MODEL[m]} {KODE[kd]}" for m in MODEL for kd in KONDISI] + \
          ["RSI", "Momentum 5 hari", "Selalu BUY", "Selalu HOLD"]
 skor = {p: inti.skor([(x["kunci"], x[p]) for x in kasus], tidak_valid_salah=True) for p in PELAKU}
 
-print(f"{'Pelaku':18}{'n':>4}{'Akurasi':>9}{'Macro-F1':>10}{'Rec BUY':>9}{'Rec HOLD':>10}{'Rec SELL':>10}"
+print(f"{'Agen / baseline':18}{'n':>4}{'Akurasi':>9}{'Macro-F1':>10}{'Rec BUY':>9}{'Rec HOLD':>10}{'Rec SELL':>10}"
       f"   Keputusan BUY/HOLD/SELL/tidak valid")
 ringkasan = []
 for p in PELAKU:
@@ -49,7 +49,7 @@ for p in PELAKU:
     print(f"{p:18}{s['n']:>4}{angka(s['akurasi']):>9}{angka(s['macro_f1']):>10}{angka(pk['BUY']['recall'], 2):>9}"
           f"{angka(pk['HOLD']['recall'], 2):>10}{angka(pk['SELL']['recall'], 2):>10}   "
           f"{sb.get('BUY', 0)}/{sb.get('HOLD', 0)}/{sb.get('SELL', 0)}/{sb.get(TIDAK_VALID, 0)}")
-    ringkasan.append({"pelaku": p, "n": s["n"], "benar": s["benar"], "akurasi": round(s["akurasi"], 4),
+    ringkasan.append({"nama": p, "n": s["n"], "benar": s["benar"], "akurasi": round(s["akurasi"], 4),
                       "macro_f1": round(s["macro_f1"], 4),
                       "recall_buy": round(pk["BUY"]["recall"], 4), "recall_hold": round(pk["HOLD"]["recall"], 4),
                       "recall_sell": round(pk["SELL"]["recall"], 4),
@@ -78,8 +78,8 @@ for kode, a, b in PASANGAN:
 tulis_csv("perbandingan_berpasangan.csv", list(rows[0]), rows)
 
 for p in ("Claude A", "DeepSeek A"):
-    print(f"\nConfusion matrix {p} (baris = kunci, kolom = keputusan BUY/HOLD/SELL/tidak valid):")
+    print(f"\nConfusion matrix {p} (baris = label, kolom = keputusan BUY/HOLD/SELL/tidak valid):")
     for k, row in skor[p]["matriks"].items():
         print(f"   {k:5}", [row.get(c, 0) for c in ("BUY", "HOLD", "SELL", TIDAK_VALID)])
 
-print("\nBerkas: hasil/data/ringkasan_kinerja.csv, hasil/data/perbandingan_berpasangan.csv")
+print("\nFile: hasil/data/ringkasan_kinerja.csv, hasil/data/perbandingan_berpasangan.csv")

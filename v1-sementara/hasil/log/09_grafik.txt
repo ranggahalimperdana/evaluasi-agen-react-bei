@@ -1,11 +1,15 @@
 ==============================================================================
-09 - GRAFIK SVG (terang dan gelap), dibuat hanya dari berkas CSV di hasil/data
+09 - GRAFIK SVG (terang dan gelap), dibuat hanya dari file CSV di hasil/data
 ==============================================================================
 macro_f1_t5_gelap.svg               4133 byte
 macro_f1_t5_terang.svg              4133 byte
-paper_trading_gelap.svg             7647 byte
-paper_trading_terang.svg            7647 byte
-pergerakan_harga_gelap.svg          6576 byte
-pergerakan_harga_terang.svg         6576 byte
-profil_horizon_gelap.svg            5372 byte
-profil_horizon_terang.svg           5372 byte
+paper_trading_gabungan_gelap.svg    7754 byte
+paper_trading_gabungan_terang.svg    7754 byte
+paper_trading_horizon_gelap.svg     8318 byte
+paper_trading_horizon_terang.svg    8318 byte
+paper_trading_per_bank_gelap.svg   18173 byte
+paper_trading_per_bank_terang.svg   18173 byte
+pergerakan_harga_gelap.svg          6699 byte
+pergerakan_harga_terang.svg         6699 byte
+profil_horizon_gelap.svg            5437 byte
+profil_horizon_terang.svg           5437 byte
